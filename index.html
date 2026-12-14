@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>J.A.R.V.I.S. OS v5.0 - Instant All-In-One HUD</title>
+  <title>J.A.R.V.I.S. OS v5.1 - Instant Crisp HUD</title>
   <style>
     :root {
       --bg-color: #03070c;
@@ -76,7 +76,7 @@
       flex-direction: column;
       justify-content: space-between;
       user-select: none;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     header {
@@ -365,7 +365,7 @@
       max-height: 168px;
       overflow-y: auto;
       text-align: center;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       line-height: 1.58;
       color: var(--text-main);
       padding: 10px 15px;
@@ -465,24 +465,12 @@
       font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', serif;
     }
 
-    .paper-masthead {
-      text-align: center;
-      border-bottom: 2px solid #16181d;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
+    .paper-masthead { text-align: center; border-bottom: 2px solid #16181d; padding-bottom: 10px; margin-bottom: 12px; }
     .paper-title { font-size: 1.42rem; font-weight: 900; letter-spacing: 0.14em; }
     .paper-meta {
-      font-size: 0.72rem;
-      color: #444;
-      margin-top: 4px;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #888;
-      padding-top: 4px;
+      font-size: 0.72rem; color: #444; margin-top: 4px;
+      display: flex; justify-content: space-between; border-top: 1px solid #888; padding-top: 4px;
     }
-
     .paper-headline { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; }
     .paper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.82rem; line-height: 1.48; }
     .paper-box { border: 1px solid #222; padding: 9px; background: rgba(255, 255, 255, 0.65); }
@@ -496,16 +484,10 @@
       padding: 13px;
       margin-bottom: 10px;
     }
-
     .game-score-bar {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-bottom: 8px;
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 8px;
     }
-
     .game-prompt { font-size: 0.92rem; line-height: 1.52; margin-bottom: 10px; }
     .game-choices { display: flex; flex-direction: column; gap: 6px; }
 
@@ -517,15 +499,9 @@
     .form-group input,
     .form-group select,
     .form-group textarea {
-      width: 100%;
-      background: #030a12;
-      border: 1px solid var(--primary-dim);
-      color: var(--text-main);
-      padding: 8px 10px;
-      border-radius: 4px;
-      font-size: 0.84rem;
-      font-family: inherit;
-      outline: none;
+      width: 100%; background: #030a12; border: 1px solid var(--primary-dim);
+      color: var(--text-main); padding: 8px 10px; border-radius: 4px;
+      font-size: 0.84rem; font-family: inherit; outline: none;
     }
 
     .timetable-grid { display: grid; grid-template-columns: 42px 1fr; gap: 6px; align-items: center; }
@@ -535,14 +511,8 @@
     @media (max-width: 900px) {
       .left-hud { display: none; }
       .quick-menu {
-        position: static;
-        transform: none;
-        width: 100%;
-        max-width: 460px;
-        margin-top: 5px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 5px;
+        position: static; transform: none; width: 100%; max-width: 460px; margin-top: 5px;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
       }
       .quick-menu-title { grid-column: span 2; text-align: left; }
       .quick-btn { padding: 6px 9px; font-size: 0.73rem; }
@@ -551,7 +521,7 @@
       .ring-mid { width: 88px; height: 88px; }
       .ring-inner { width: 64px; height: 64px; }
       .core-center { width: 36px; height: 36px; }
-      .ai-response-box { max-height: 108px; font-size: 0.84rem; }
+      .ai-response-box { max-height: 108px; font-size: 0.85rem; }
       .paper-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -564,7 +534,7 @@
       <div class="mode-pills">
         <span class="mode-pill active" id="pill-active-mode">MODE: ACTIVE</span>
         <span class="mode-pill" id="pill-protocol">PROTO: STANDARD</span>
-        <span class="mode-pill active" id="pill-engine">AI: v5.0 INSTANT</span>
+        <span class="mode-pill active" id="pill-engine">AI: v5.1 CRISP</span>
       </div>
     </div>
 
@@ -608,7 +578,7 @@
 
     <div class="status-label" id="status-label">READY</div>
     <div class="user-transcript" id="user-transcript"></div>
-    <div class="ai-response-box" id="ai-response">자비스 v5.0 즉시 응답 엔진 가동 중. 어떤 말이든 편하게 해보세요!</div>
+    <div class="ai-response-box" id="ai-response">자비스 v5.1 준비 완료. 뭐든 바로 물어보세요!</div>
 
     <aside class="quick-menu" aria-label="빠른 명령 및 UI 선택">
       <div class="quick-menu-title">QUICK COMMANDS</div>
@@ -650,7 +620,7 @@
       type="text"
       id="cmd-input"
       class="cmd-input"
-      placeholder="무엇이든 입력 (사랑해, 훈민정음, brave 뜻, 노래 추천, 급식...)"
+      placeholder="예: brave 뜻 / 훈민정음 찾아줘 / 히히 / 노래 추천"
       autocomplete="off"
     />
     <button class="hud-btn active" type="button" onclick="sendChatInput()">전송</button>
@@ -662,7 +632,7 @@
   </div>
 
   <footer>
-    <div id="footer-left">LINK: <span class="status-online">INSTANT v5.0</span> | KOR-ENG-QUIZ</div>
+    <div id="footer-left">LINK: <span class="status-online">INSTANT v5.1</span> | CRISP REPLY</div>
     <div id="mic-status">MIC: OFF | WAKE: OFF</div>
     <div id="uptime-display">UPTIME 00:00:00</div>
   </footer>
@@ -706,13 +676,11 @@
   <!-- 설정 모달 -->
   <div class="modal-backdrop hidden" id="settings-modal">
     <div class="modal-card">
-      <h2>J.A.R.V.I.S. OS v5.0 SETTINGS</h2>
-
+      <h2>J.A.R.V.I.S. OS v5.1 SETTINGS</h2>
       <div class="form-group">
         <label for="setting-username">사용자 이름 / 별명</label>
         <input type="text" id="setting-username" />
       </div>
-
       <div class="form-group">
         <label for="setting-persona-preset">말투 및 성격 프리셋</label>
         <select id="setting-persona-preset" onchange="applyPersonaPreset()">
@@ -722,12 +690,10 @@
           <option value="custom">직접 입력</option>
         </select>
       </div>
-
       <div class="form-group">
         <label for="setting-persona-prompt">성격·말투 상세 지침</label>
         <textarea id="setting-persona-prompt" rows="2"></textarea>
       </div>
-
       <div class="form-group">
         <label for="setting-voice-type">목소리 톤 / AI 성우 선택</label>
         <select id="setting-voice-type">
@@ -737,7 +703,6 @@
           <option value="shimmer">밝고 다정한 여성</option>
         </select>
       </div>
-
       <div class="form-group">
         <label>요일별 시간표 및 준비물 설정 (온빛초)</label>
         <div class="timetable-grid">
@@ -748,22 +713,18 @@
           <span>금요일</span><input type="text" id="tt-5" />
         </div>
       </div>
-
       <div class="form-group">
-        <label for="setting-gemini-key">선택: Gemini API Key (외부 자유 대화 확장용)</label>
+        <label for="setting-gemini-key">선택: Gemini API Key</label>
         <input type="password" id="setting-gemini-key" placeholder="없어도 내장 AI가 즉시 답합니다" />
       </div>
-
       <div class="form-group">
-        <label for="setting-openai-key">선택: OpenAI API Key (고품질 성우 음성)</label>
+        <label for="setting-openai-key">선택: OpenAI API Key</label>
         <input type="password" id="setting-openai-key" placeholder="sk-..." />
       </div>
-
       <div class="form-group">
         <label for="setting-kma-key">선택: 기상청 API 인증키</label>
         <input type="password" id="setting-kma-key" placeholder="미입력 시 실시간 기상 동기화 자동 사용" />
       </div>
-
       <div class="form-group">
         <label>업데이트 안전 백업 / 복원</label>
         <div style="display:flex; gap:6px;">
@@ -771,7 +732,6 @@
           <button class="hud-btn" type="button" onclick="importBackupData()">📥 백업 복원</button>
         </div>
       </div>
-
       <div class="modal-actions">
         <button class="hud-btn" type="button" onclick="testVoice()">🔊 목소리 테스트</button>
         <button class="hud-btn" type="button" onclick="closeSettings()">닫기</button>
@@ -781,9 +741,6 @@
   </div>
 
   <script>
-    /* =========================================================
-       1. 영구 저장소
-    ========================================================= */
     const MASTER_STORAGE_KEY = 'jarvis_os_core_v1';
 
     const PERSONA_PRESETS = {
@@ -793,7 +750,7 @@
     };
 
     const DEFAULT_DB = {
-      schemaVersion: 5,
+      schemaVersion: 5.1,
       userName: '',
       personaPreset: 'jarvis',
       personaPrompt: PERSONA_PRESETS.jarvis,
@@ -852,17 +809,12 @@
     (function prefetchLocation() {
       if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          runtime.cachedCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: '현재 위치' };
-        },
+        (pos) => { runtime.cachedCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: '현재 위치' }; },
         () => {},
         { timeout: 1200, maximumAge: 600000 }
       );
     })();
 
-    /* =========================================================
-       2. 온빛초등학교 급식 DB & 노래 추천 DB
-    ========================================================= */
     const ONBIT_MEAL_DB = {
       '12-14': { kcal: '691.2 Kcal', menu: ['카로틴강화밥', '숙주나물무침', '구이김', '치즈불닭(추가소스자율배식)', '배추김치(자율)', '현미가지부각', '누룽지'] },
       '12-15': { kcal: '563.4 Kcal', menu: ['현미찹쌀밥', '시금치된장국', '동파육', '청경채생채', '느타리애호박볶음', '보쌈김치(자율)', '토망고(스테비아방울토마토)'] },
@@ -887,144 +839,150 @@
 
     function pickSongs(queryText) {
       let pool = [...SONG_DB.upbeat, ...SONG_DB.calm, ...SONG_DB.focus];
-      let mood = '지금 듣기 좋은';
-      if (queryText.includes('신나') || queryText.includes('기분') || queryText.includes('운동')) {
-        pool = SONG_DB.upbeat; mood = '신나는';
-      } else if (queryText.includes('잔잔') || queryText.includes('밤') || queryText.includes('감성') || queryText.includes('슬프')) {
-        pool = SONG_DB.calm; mood = '잔잔하고 감성적인';
-      } else if (queryText.includes('공부') || queryText.includes('집중')) {
-        pool = SONG_DB.focus; mood = '집중용';
-      }
+      if (queryText.includes('신나') || queryText.includes('기분') || queryText.includes('운동')) pool = SONG_DB.upbeat;
+      else if (queryText.includes('잔잔') || queryText.includes('밤') || queryText.includes('감성') || queryText.includes('슬프')) pool = SONG_DB.calm;
+      else if (queryText.includes('공부') || queryText.includes('집중')) pool = SONG_DB.focus;
       const picks = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
-      return `${db.userName} 님, ${mood} 노래로 ${picks.join(', ')} 추천합니다.`;
+      return `${picks.join(', ')} 추천해요.`;
     }
 
-    /* =========================================================
-       3. 한국사 사전 & 영어사전 내장 DB
-    ========================================================= */
     const KOREAN_HISTORY_DICT = {
-      '고조선': '단군왕검이 건국한 우리나라 최초의 국가로, 홍익인간 이념과 8조법이 전해집니다.',
-      '광개토대왕': '고구려 19대 왕으로 영토를 넓히고 연호(영락)를 사용했으며 만주와 한반도 북부 일대를 아울렀습니다.',
-      '장수왕': '고구려 20대 왕으로 평양 천도와 남진 정책을 추진하고 충주 고구려비를 남겼습니다.',
-      '무령왕': '백제 25대 왕으로 22담로를 두어 왕권을 강화했으며 벽돌무덤과 무령왕릉 지석이 유명합니다.',
-      '진흥왕': '신라 24대 왕으로 한강 유역을 차지하고 화랑도를 국가 조직으로 개편했으며 순수비를 세웠습니다.',
+      '고조선': '단군왕검이 건국한 우리나라 최초의 국가로 홍익인간 이념과 8조법이 전해집니다.',
+      '광개토대왕': '고구려 19대 왕으로 영토를 크게 넓히고 연호 영락을 썼습니다.',
+      '장수왕': '고구려 20대 왕으로 평양 천도와 남진 정책을 추진했고 충주 고구려비를 남겼습니다.',
+      '무령왕': '백제 25대 왕으로 22담로를 두어 왕권을 강화했고 벽돌무덤이 유명합니다.',
+      '진흥왕': '신라 24대 왕으로 한강 유역을 차지하고 화랑도를 개편했으며 순수비를 세웠습니다.',
       '근초고왕': '백제 13대 왕으로 마한을 통합하고 전성기를 이끌었으며 칠지도를 전했습니다.',
-      '발해': '대조영이 고구려 유민과 말갈인을 모아 세운 나라로, 당나라로부터 해동성국이라 불렸습니다.',
-      '고려': '왕건이 후삼국을 통일하며 세운 나라로 과거제, 지방 5도 양계, 고려청자, 팔만대장경, 금속활자 문화를 남겼습니다.',
-      '훈민정음': '조선 세종대왕이 백성들이 쉽게 읽고 쓸 수 있도록 1443년 창제하고 1446년 반포한 우리 문자 체계입니다.',
-      '세종대왕': '조선 4대 왕으로 훈민정음 창제, 측우기·앙부일구 등 과학 기구 발전, 4군 6진 개척을 이끌었습니다.',
-      '이순신': '조선 중기 명장으로 임진왜란 때 옥포·한산도·명량·노량 해전에서 거북선과 전술로 큰 승리를 거두었습니다.',
-      '거북선': '임진왜란 때 이순신 장군과 나대용 등이 개량·운용한 조선 수군의 돌격용 철갑 전선입니다.',
-      '임진왜란': '1592년 일본이 침략해 일어난 7년 전쟁으로, 이순신 수군과 의병, 명군의 활약으로 극복했습니다.',
-      '정약용': '조선 후기 실학자로 목민심서, 경세유표, 흠흠신서 등을 저술하고 수원 화성 축조에 거중기를 활용했습니다.',
-      '실학': '조선 후기 성리학의 공리공론을 비판하고 실생활과 나라 발전에 도움이 되는 실용적 학문을 추구한 사상입니다.',
-      '동학농민운동': '1894년 전봉준 등을 중심으로 반봉건·반외세를 내세우며 일어난 대규모 농민 항쟁입니다.',
-      '3·1운동': '1919년 3월 1일 일제의 무단 통치에 맞서 전 민족이 평화적으로 독립을 외친 만세 운동입니다.'
+      '발해': '대조영이 건국한 나라로 당나라에서 해동성국이라 불렸습니다.',
+      '고려': '왕건이 후삼국을 통일하며 세운 나라로 과거제, 고려청자, 팔만대장경, 금속활자 문화가 있습니다.',
+      '훈민정음': '1443년 세종대왕이 창제하고 1446년 반포한 우리 문자 체계입니다.',
+      '세종대왕': '조선 4대 왕으로 훈민정음 창제, 측우기·앙부일구 발전, 4군 6진 개척을 이끌었습니다.',
+      '이순신': '임진왜란 때 옥포·한산도·명량·노량 해전에서 승리한 조선 수군의 명장입니다.',
+      '거북선': '임진왜란 때 이순신 장군 등이 운용한 조선 수군의 돌격용 철갑선입니다.',
+      '임진왜란': '1592년 일본의 침략으로 시작된 7년 전쟁입니다.',
+      '정약용': '조선 후기 실학자로 목민심서, 경세유표 등을 저술하고 수원 화성 축조에 거중기를 썼습니다.',
+      '실학': '조선 후기 실생활과 나라 발전에 도움이 되는 실용적 학문을 추구한 사상입니다.',
+      '동학농민운동': '1894년 전봉준 등을 중심으로 반봉건·반외세를 내세우며 일어난 농민 항쟁입니다.',
+      '3·1운동': '1919년 3월 1일 일제의 무단 통치에 맞서 전 민족이 독립을 외친 운동입니다.'
     };
 
     const ENGLISH_DICT = {
-      'brave': '용감한, 대담한 — 예문: She was brave enough to speak first.',
-      'curious': '호기심이 많은, 궁금해하는 — 예문: He is curious about space.',
-      'adventure': '모험 — 예문: A new adventure starts today.',
-      'victory': '승리 — 예문: Our team celebrated a great victory.',
-      'protect': '보호하다, 지키다 — 예문: Shields protect the core.',
-      'discover': '발견하다 — 예문: Scientists discover new stars.',
-      'challenge': '도전, 과제 — 예문: Every challenge helps us grow.',
-      'honor': '명예, 영광 — 예문: It is an honor to serve you.',
-      'justice': '정의, 공정함 — 예문: Justice matters in every society.',
-      'knowledge': '지식 — 예문: Knowledge is power.',
-      'friendship': '우정 — 예문: True friendship lasts long.',
-      'future': '미래 — 예문: We build a bright future.',
-      'strategy': '전략 — 예문: Good strategy wins the game.',
-      'silent': '조용한, 침묵의 — 예문: The night sky was silent.',
-      'energy': '에너지, 활력 — 예문: Full energy restored!'
+      'brave': '용감한, 대담한',
+      'curious': '호기심이 많은, 궁금해하는',
+      'adventure': '모험',
+      'victory': '승리',
+      'protect': '보호하다, 지키다',
+      'discover': '발견하다',
+      'challenge': '도전, 과제',
+      'honor': '명예, 영광',
+      'justice': '정의, 공정함',
+      'knowledge': '지식',
+      'friendship': '우정',
+      'future': '미래',
+      'strategy': '전략',
+      'silent': '조용한, 침묵의',
+      'energy': '에너지, 활력',
+      'hello': '안녕하세요',
+      'apple': '사과',
+      'dream': '꿈, 꿈꾸다',
+      'hope': '희망',
+      'strong': '강한, 튼튼한'
     };
 
-    function lookupHistoryOrEnglish(text) {
-      const lower = text.toLowerCase();
-
-      // 1) 영어 단어 조회
-      const engMatch = lower.match(/(?:영어\s*사전|영어\s*단어|뜻|meaning)?\s*([a-z]{2,20})/);
-      if (engMatch && ENGLISH_DICT[engMatch[1]]) {
-        const w = engMatch[1];
-        return `[영어사전] ${w}: ${ENGLISH_DICT[w]}`;
-      }
-
-      // 2) 한국사 사전 조회
-      for (const [key, desc] of Object.entries(KOREAN_HISTORY_DICT)) {
-        if (text.includes(key)) {
-          return `[한국사사전] ${key}: ${desc}`;
-        }
-      }
-      return null;
-    }
-
-    /* =========================================================
-       4. 모든 말에 즉시 반응하는 범용 대화 엔진
-    ========================================================= */
     function tryMathCalculation(text) {
       const cleaned = text.replace(/얼마야\??|계산해\s*(줘|봐)?/g, '').replace(/x/gi, '*').replace(/÷/g, '/').trim();
       if (/^[\d\s+\-*/().]+$/.test(cleaned) && /[+\-*/]/.test(cleaned)) {
         try {
           const result = Function(`"use strict"; return (${cleaned});`)();
           if (typeof result === 'number' && Number.isFinite(result)) {
-            return `${db.userName} 님, 계산 결과는 ${result}입니다.`;
+            return `${result}입니다.`;
           }
         } catch (e) {}
       }
       return null;
     }
 
-    function universalInstantAI(text) {
+    function crispInstantAI(rawText) {
+      const text = rawText.trim();
+      const lower = text.toLowerCase();
+
+      // 1) 계산
       const mathAns = tryMathCalculation(text);
       if (mathAns) return mathAns;
 
-      const dictAns = lookupHistoryOrEnglish(text);
-      if (dictAns) return dictAns;
+      // 2) 웃음 / 감탄사 즉각 자연 반응
+      if (/^(히히|헤헤|하하|호호|ㅋ+|ㅎ+|와+|오+|우와|대박|헐|굿|좋아|응|네|예)+[!~?]*$/i.test(text)) {
+        if (/히히|헤헤|하하|호호|ㅋ+|ㅎ+/.test(text)) {
+          return `${text}! 기분 좋은 일 있으신가요?`;
+        }
+        return `네, ${text}!`;
+      }
 
-      if (text.includes('사랑해') || text.includes('좋아해') || text.includes('최고야')) {
-        return `저도 ${db.userName} 님을 진심으로 아낍니다! 언제든 곁에서 바로 도와드릴게요.`;
+      // 3) "~~뜻" 패턴 -> "~~ 뜻은 ...입니다."
+      const meaningTargetMatch = lower.match(/^([a-z가-힣·\s]+?)\s*(?:의\s*)?뜻(?:\s*(?:이\s*)?(?:뭐야|뭔가요|알려줘|찾아줘))?$/);
+      if (meaningTargetMatch) {
+        const word = meaningTargetMatch[1].trim();
+        if (ENGLISH_DICT[word]) {
+          return `${word} 뜻은 ${ENGLISH_DICT[word]}입니다.`;
+        }
+        for (const [k, v] of Object.entries(KOREAN_HISTORY_DICT)) {
+          if (word.includes(k)) return `${k} 뜻은 ${v}입니다.`;
+        }
+        return `${word} 뜻은 사전에 아직 등록되지 않은 단어입니다.`;
       }
-      if (text.includes('심심') || text.includes('놀아') || text.includes('지루')) {
-        return `심심하실 틈 없게 해드릴게요, ${db.userName} 님! 우측 [G1. 게임 UI]에서 105문제 퀴즈나 내 정답 스무고개를 바로 시작해 보세요.`;
+
+      // 4) "~~찾아줘 / ~~뭐야 / ~~알려줘" 패턴 -> "이건 ~~에요 / ~~입니다"
+      const findMatch = lower.match(/^(.+?)\s*(?:찾아줘|뭐야|뭔가요|알려줘|설명해줘)$/);
+      const candidateSubject = findMatch ? findMatch[1].trim() : lower;
+
+      if (ENGLISH_DICT[candidateSubject]) {
+        return `이건 영어 단어로 ${ENGLISH_DICT[candidateSubject]}에요.`;
       }
-      if (text.includes('배고파') || text.includes('뭐 먹') || text.includes('맛있')) {
-        return `${db.userName} 님, 치즈불닭, 꿔바로우, 로제떡볶이 같은 든든한 메뉴 어떠신가요? "오늘 급식"이라고 하시면 온빛초 급식도 바로 알려드립니다.`;
+      for (const [k, v] of Object.entries(KOREAN_HISTORY_DICT)) {
+        if (text.includes(k)) {
+          return `이건 ${k}에 대한 내용으로, ${v}에요.`;
+        }
       }
-      if (text.includes('힘들') || text.includes('피곤') || text.includes('졸려') || text.includes('우울')) {
-        return `${db.userName} 님, 오늘도 수고 많으셨어요. 잠시 쉬시거나 잔잔한 노래를 틀어드릴까요? 원하시면 수면모드도 켜드릴 수 있습니다.`;
+
+      // 5) 일상 말투 즉답
+      if (text.includes('사랑해') || text.includes('좋아해')) {
+        return `저도 ${db.userName} 님을 좋아해요!`;
       }
-      if (text.includes('안녕') || text.includes('하이') || text.includes('반가워') || text.includes('여보세요')) {
-        return `안녕하세요, ${db.userName} 님! 한국사·영어사전 조회, 급식, 날씨, 노래 추천, 퀴즈·스무고개까지 뭐든 바로 말해보세요.`;
+      if (text.includes('심심') || text.includes('놀아')) {
+        return `퀴즈나 스무고개 한 판 하실까요?`;
       }
-      if (text.includes('누구') || text.includes('이름')) {
-        return `저는 ${db.userName} 님을 위해 만든 자비스 v5.0 즉시 응답 AI입니다.`;
+      if (text.includes('배고파')) {
+        return `맛있는 치즈불닭이나 떡볶이 어떠신가요?`;
+      }
+      if (text.includes('힘들') || text.includes('피곤') || text.includes('졸려')) {
+        return `잠시 쉬어가세요, ${db.userName} 님.`;
+      }
+      if (text.includes('안녕') || text.includes('하이') || text.includes('반가워')) {
+        return `안녕하세요, ${db.userName} 님!`;
+      }
+      if (text.includes('누구')) {
+        return `저는 ${db.userName} 님의 AI 비서 자비스입니다.`;
       }
       if (text.includes('몇 시') || text.includes('시간')) {
         const now = new Date();
-        return `현재 시각은 ${now.getHours()}시 ${now.getMinutes()}분입니다, ${db.userName} 님.`;
+        return `지금 ${now.getHours()}시 ${now.getMinutes()}분이에요.`;
       }
-      if (text.includes('며칠') || text.includes('날짜') || text.includes('무슨 요일')) {
+      if (text.includes('며칠') || text.includes('날짜')) {
         const now = new Date();
         const days = ['일', '월', '화', '수', '목', '금', '토'];
-        return `오늘은 ${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일입니다, ${db.userName} 님.`;
+        return `오늘은 ${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일입니다.`;
       }
-      if (text.includes('고마워') || text.includes('땡큐') || text.includes('잘했')) {
-        return `기쁩니다, ${db.userName} 님! 또 필요한 게 있으면 바로 말씀해 주세요.`;
+      if (text.includes('고마워') || text.includes('땡큐')) {
+        return `언제든 말씀하세요!`;
       }
 
-      // 그 외 모든 자유 발화에도 자연스러운 즉각 대화 응답
-      const dynamicReplies = [
-        `${db.userName} 님, "${text}" 말씀 잘 들었습니다! 한국사·영어 단어 뜻, 노래 추천, 급식, 날씨, 게임 중 궁금한 게 있으신가요?`,
-        `"${text}"이라니 흥미롭네요, ${db.userName} 님! 이어서 말씀해 주시거나 "노래 추천", "퀴즈", "신문" 같은 명령도 바로 써보세요.`,
-        `${db.userName} 님의 "${text}" 한마디에 즉시 반응했습니다. 더 자세히 알고 싶은 주제나 단어가 있으면 편하게 물어보세요!`
-      ];
-      return dynamicReplies[text.length % dynamicReplies.length];
+      if (findMatch) {
+        return `이건 "${candidateSubject}"에 대한 요청으로, 핵심 키워드를 입력하시면 바로 찾아드릴게요.`;
+      }
+
+      return `"${text}" 말씀 잘 들었어요!`;
     }
 
-    /* =========================================================
-       5. 105문항 퀴즈 은행 & 스무고개(입력 단어가 정답) & 숫자 게임
-    ========================================================= */
     const BASE_QUIZ_BANK = [
       { q: "한국사: 고조선을 건국한 인물은 누구일까요?", opts: ['단군왕검', '주몽', '박혁거세'], ans: 0 },
       { q: "한국사: 훈민정음을 창제한 조선의 왕은?", opts: ['태조', '세종대왕', '정조'], ans: 1 },
@@ -1043,7 +1001,6 @@
       { q: "수학: 25 × 4의 값은 얼마일까요?", opts: ['80', '100', '120'], ans: 1 }
     ];
 
-    // 105문항 확장 생성
     const FULL_QUIZ_BANK = (() => {
       const list = [...BASE_QUIZ_BANK];
       let idx = 1;
@@ -1061,11 +1018,10 @@
       return list;
     })();
 
-    // 스무고개: 사용자가 입력한 단어가 정답이 되는 상태
     let gameState = {
       tab: 'quiz',
       quizIdx: Math.floor(Math.random() * FULL_QUIZ_BANK.length),
-      secretWord: '',      // 사용자가 입력한 정답 단어
+      secretWord: '',
       twentyRound: 1,
       targetNum: Math.floor(Math.random() * 50) + 1,
       tries: 0
@@ -1076,24 +1032,16 @@
       renderGameBoard();
       addLog('게임 UI 실행 (105문항+)', 'ok');
     }
-
-    function closeGameUI() {
-      document.getElementById('game-modal').classList.add('hidden');
-    }
-
+    function closeGameUI() { document.getElementById('game-modal').classList.add('hidden'); }
     function switchGameTab(tabName) {
       gameState.tab = tabName;
-      if (tabName === 'number') {
-        gameState.targetNum = Math.floor(Math.random() * 50) + 1;
-        gameState.tries = 0;
-      }
+      if (tabName === 'number') { gameState.targetNum = Math.floor(Math.random() * 50) + 1; gameState.tries = 0; }
       renderGameBoard();
     }
 
     function renderGameBoard() {
       const board = document.getElementById('game-board');
       const scoreBar = `<div class="game-score-bar"><span>PLAYER: ${db.userName || 'USER'}</span><span>SCORE: ${db.gameScore} PTS</span></div>`;
-
       if (gameState.tab === 'quiz') {
         const item = FULL_QUIZ_BANK[gameState.quizIdx % FULL_QUIZ_BANK.length];
         const paired = item.opts.map((txt, i) => ({ txt, correct: i === item.ans })).sort(() => Math.random() - 0.5);
@@ -1101,9 +1049,7 @@
           ${scoreBar}
           <div class="game-prompt"><strong>[${(gameState.quizIdx % FULL_QUIZ_BANK.length) + 1} / ${FULL_QUIZ_BANK.length}]</strong> ${item.q}</div>
           <div class="game-choices">
-            ${paired.map((p, i) => `
-              <button class="hud-btn" type="button" onclick="answerQuiz(${p.correct})">${i + 1}. ${p.txt}</button>
-            `).join('')}
+            ${paired.map((p, i) => `<button class="hud-btn" type="button" onclick="answerQuiz(${p.correct})">${i + 1}. ${p.txt}</button>`).join('')}
           </div>
           <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
         `;
@@ -1111,9 +1057,9 @@
         if (!gameState.secretWord) {
           board.innerHTML = `
             ${scoreBar}
-            <div class="game-prompt"><strong>스무고개 출제 (내가 입력한 단어가 정답!)</strong><br>정답으로 삼을 단어를 입력하세요. 자비스가 힌트를 내며 맞혀볼게요!</div>
+            <div class="game-prompt"><strong>스무고개 (입력 단어가 정답)</strong><br>정답 단어를 입력하세요!</div>
             <div style="display:flex; gap:6px;">
-              <input type="text" id="secret-word-input" placeholder="정답 단어 입력 (예: 거북선, 우주, 사과)" style="flex:1; background:#030a12; border:1px solid var(--primary-dim); color:#fff; padding:7px 10px; border-radius:4px;" />
+              <input type="text" id="secret-word-input" placeholder="예: 거북선, 우주, 사과" style="flex:1; background:#030a12; border:1px solid var(--primary-dim); color:#fff; padding:7px 10px; border-radius:4px;" />
               <button class="hud-btn active" type="button" onclick="setSecretWord()">정답 확정</button>
             </div>
             <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
@@ -1121,17 +1067,15 @@
         } else {
           const w = gameState.secretWord;
           const clue = gameState.twentyRound === 1
-            ? `정답 글자 수는 ${w.length}글자이고, 첫 글자는 '${w[0]}'입니다!`
-            : gameState.twentyRound === 2
-              ? `이 단어('${w}')의 특징을 떠올려 자비스가 추리 중입니다. ("정답 맞힘" 또는 "다음 힌트"를 눌러보세요)`
-              : `정답 단어는 바로 "${w}"입니다! 맞히셨나요?`;
+            ? `${w.length}글자이고 첫 글자는 '${w[0]}'입니다!`
+            : `정답 단어는 "${w}"입니다!`;
           board.innerHTML = `
             ${scoreBar}
-            <div class="game-prompt"><strong>스무고개 진행 중 (질문 ${gameState.twentyRound}/20)</strong><br>출제 정답: <strong>[${w}]</strong><br>${clue}</div>
+            <div class="game-prompt"><strong>스무고개 (${gameState.twentyRound}/20)</strong><br>정답: <strong>[${w}]</strong><br>${clue}</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="hud-btn" type="button" onclick="nextTwentyHint()">다음 힌트</button>
-              <button class="hud-btn active" type="button" onclick="finishTwentyGame(true)">자비스가 맞힘 (+15점)</button>
-              <button class="hud-btn danger" type="button" onclick="finishTwentyGame(false)">새 정답 입력</button>
+              <button class="hud-btn active" type="button" onclick="finishTwentyGame(true)">정답 완료 (+15점)</button>
+              <button class="hud-btn danger" type="button" onclick="finishTwentyGame(false)">새 정답</button>
             </div>
             <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
           `;
@@ -1139,9 +1083,9 @@
       } else {
         board.innerHTML = `
           ${scoreBar}
-          <div class="game-prompt"><strong>1부터 50 사이의 숫자를 맞혀보세요!</strong> (시도: ${gameState.tries}회)</div>
+          <div class="game-prompt"><strong>1~50 숫자 맞추기</strong> (시도: ${gameState.tries}회)</div>
           <div style="display:flex; gap:6px;">
-            <input type="number" id="num-guess" min="1" max="50" placeholder="1~50 숫자" style="flex:1; background:#030a12; border:1px solid var(--primary-dim); color:#fff; padding:7px 10px; border-radius:4px;" />
+            <input type="number" id="num-guess" min="1" max="50" placeholder="1~50" style="flex:1; background:#030a12; border:1px solid var(--primary-dim); color:#fff; padding:7px 10px; border-radius:4px;" />
             <button class="hud-btn active" type="button" onclick="checkNumGuess()">도전</button>
           </div>
           <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
@@ -1150,73 +1094,43 @@
     }
 
     function setSecretWord() {
-      const inp = document.getElementById('secret-word-input');
-      const val = (inp?.value || '').trim();
+      const val = (document.getElementById('secret-word-input')?.value || '').trim();
       if (!val) return;
-      gameState.secretWord = val;
-      gameState.twentyRound = 1;
-      renderGameBoard();
+      gameState.secretWord = val; gameState.twentyRound = 1; renderGameBoard();
     }
-
-    function nextTwentyHint() {
-      gameState.twentyRound++;
-      renderGameBoard();
-    }
-
+    function nextTwentyHint() { gameState.twentyRound++; renderGameBoard(); }
     function finishTwentyGame(won) {
-      if (won) {
-        db.gameScore += 15;
-        savePersistentDB(db);
-      }
-      gameState.secretWord = '';
-      gameState.twentyRound = 1;
-      renderGameBoard();
-      const fb = document.getElementById('game-feedback');
-      if (fb) fb.textContent = won ? '스무고개 완료! +15점 반영되었습니다. 새 정답을 입력해 보세요.' : '초기화되었습니다. 새 정답 단어를 입력해 보세요.';
+      if (won) { db.gameScore += 15; savePersistentDB(db); }
+      gameState.secretWord = ''; gameState.twentyRound = 1; renderGameBoard();
     }
-
     function answerQuiz(isCorrect) {
       const fb = document.getElementById('game-feedback');
       if (isCorrect) {
-        db.gameScore += 10;
-        savePersistentDB(db);
-        fb.textContent = '정답입니다! +10점 획득. 다음 문제로 넘어갑니다.';
+        db.gameScore += 10; savePersistentDB(db);
+        fb.textContent = '정답입니다! +10점';
         speak('정답입니다!');
-        setTimeout(() => {
-          gameState.quizIdx = (gameState.quizIdx + 1) % FULL_QUIZ_BANK.length;
-          renderGameBoard();
-        }, 700);
+        setTimeout(() => { gameState.quizIdx = (gameState.quizIdx + 1) % FULL_QUIZ_BANK.length; renderGameBoard(); }, 650);
       } else {
-        fb.style.color = 'var(--warn)';
-        fb.textContent = '다른 선택지를 눌러보세요!';
+        fb.style.color = 'var(--warn)'; fb.textContent = '다시 선택해 보세요!';
       }
     }
-
     function checkNumGuess() {
       const val = Number(document.getElementById('num-guess')?.value);
       const fb = document.getElementById('game-feedback');
       if (!val) return;
       gameState.tries++;
       if (val === gameState.targetNum) {
-        db.gameScore += 20;
-        savePersistentDB(db);
-        fb.style.color = 'var(--accent)';
-        fb.textContent = `빙고! 정답 ${gameState.targetNum}을(를) ${gameState.tries}번 만에 맞혔습니다! (+20점)`;
-        speak('빙고! 정답입니다!');
-        gameState.targetNum = Math.floor(Math.random() * 50) + 1;
-        gameState.tries = 0;
+        db.gameScore += 20; savePersistentDB(db);
+        fb.style.color = 'var(--accent)'; fb.textContent = `빙고! ${gameState.targetNum} 정답 (+20점)`;
+        speak('빙고!');
+        gameState.targetNum = Math.floor(Math.random() * 50) + 1; gameState.tries = 0;
       } else if (val < gameState.targetNum) {
-        fb.style.color = 'var(--primary)';
-        fb.textContent = `${val}보다 더 큰 숫자입니다! (시도 ${gameState.tries}회)`;
+        fb.style.color = 'var(--primary)'; fb.textContent = `${val}보다 큽니다!`;
       } else {
-        fb.style.color = 'var(--primary)';
-        fb.textContent = `${val}보다 더 작은 숫자입니다! (시도 ${gameState.tries}회)`;
+        fb.style.color = 'var(--primary)'; fb.textContent = `${val}보다 작습니다!`;
       }
     }
 
-    /* =========================================================
-       6. 신문 UI & 모드 동기화
-    ========================================================= */
     function syncModeUI() {
       document.body.classList.remove('theme-combat', 'theme-stealth', 'mode-meal', 'mode-sleep');
       if (db.theme === 'combat') document.body.classList.add('theme-combat');
@@ -1230,72 +1144,48 @@
       const mealBtn = document.getElementById('btn-mode-meal');
       const sleepBtn = document.getElementById('btn-mode-sleep');
 
-      if (db.sleepMode) {
-        activePill.textContent = 'MODE: SLEEP';
-        activePill.className = 'mode-pill';
-      } else if (db.mealMode) {
-        activePill.textContent = 'MODE: MEAL';
-        activePill.className = 'mode-pill active';
-      } else {
-        activePill.textContent = 'MODE: ACTIVE';
-        activePill.className = 'mode-pill active';
-      }
+      if (db.sleepMode) { activePill.textContent = 'MODE: SLEEP'; activePill.className = 'mode-pill'; }
+      else if (db.mealMode) { activePill.textContent = 'MODE: MEAL'; activePill.className = 'mode-pill active'; }
+      else { activePill.textContent = 'MODE: ACTIVE'; activePill.className = 'mode-pill active'; }
 
       protoPill.textContent = `PROTO: ${db.theme === 'combat' ? 'COMBAT' : db.theme === 'stealth' ? 'STEALTH' : 'STANDARD'}`;
-      enginePill.textContent = db.geminiKey ? 'AI: v5.0 + GEMINI' : 'AI: v5.0 INSTANT';
-
+      enginePill.textContent = 'AI: v5.1 CRISP';
       mealBtn.classList.toggle('mode-active', !!db.mealMode);
       document.getElementById('tag-meal-mode').textContent = db.mealMode ? 'ON' : 'OFF';
-
       sleepBtn.classList.toggle('mode-active', !!db.sleepMode);
       document.getElementById('tag-sleep-mode').textContent = db.sleepMode ? 'ON' : 'OFF';
-
       document.getElementById('footer-left').innerHTML =
-        `LINK: <span class="status-online">INSTANT v5.0</span> | MODE: ${db.sleepMode ? 'SLEEP' : db.mealMode ? 'MEAL' : 'ACTIVE'}`;
+        `LINK: <span class="status-online">INSTANT v5.1</span> | MODE: ${db.sleepMode ? 'SLEEP' : db.mealMode ? 'MEAL' : 'ACTIVE'}`;
     }
 
     async function toggleMealMode(forceState = null) {
       const nextState = forceState !== null ? forceState : !db.mealMode;
       db.mealMode = nextState;
       if (nextState) db.sleepMode = false;
-      savePersistentDB(db);
-      syncModeUI();
-
+      savePersistentDB(db); syncModeUI();
       if (nextState) {
-        addLog('급식모드 ON', 'ok');
         const mealText = await fetchOnbitMeal('오늘');
-        const msg = `[급식모드 활성화]\n${mealText}`;
-        document.getElementById('ai-response').innerText = msg;
-        speak(`급식모드를 켰습니다. ${mealText}`);
+        const msg = `[급식모드 ON]\n${mealText}`;
+        document.getElementById('ai-response').innerText = msg; speak(msg);
       } else {
-        addLog('급식모드 OFF', 'info');
-        const msg = `급식모드를 껐습니다, ${db.userName} 님.`;
-        document.getElementById('ai-response').innerText = msg;
-        speak(msg);
+        const msg = '급식모드를 껐습니다.';
+        document.getElementById('ai-response').innerText = msg; speak(msg);
       }
     }
 
     function toggleSleepMode(forceState = null) {
       const nextState = forceState !== null ? forceState : !db.sleepMode;
-      db.sleepMode = nextState;
-      savePersistentDB(db);
-
+      db.sleepMode = nextState; savePersistentDB(db);
       if (nextState) {
-        stopSpeaking(true);
-        runtime.wakeWordMode = false;
+        stopSpeaking(true); runtime.wakeWordMode = false;
         document.getElementById('wake-btn').classList.remove('active');
         try { recognition?.stop(); } catch (e) {}
-        setCoreState('', 'SLEEPING');
-        syncModeUI();
-        addLog('수면모드 진입', 'warn');
-        document.getElementById('ai-response').innerText = `수면모드입니다, ${db.userName} 님. 언제든 깨워주세요.`;
+        setCoreState('', 'SLEEPING'); syncModeUI();
+        document.getElementById('ai-response').innerText = '수면모드입니다.';
       } else {
-        syncModeUI();
-        setCoreState('', 'READY');
-        addLog('수면모드 해제', 'ok');
-        const msg = `수면모드를 해제했습니다, ${db.userName} 님.`;
-        document.getElementById('ai-response').innerText = msg;
-        speak(msg);
+        syncModeUI(); setCoreState('', 'READY');
+        const msg = '깨어났습니다!';
+        document.getElementById('ai-response').innerText = msg; speak(msg);
       }
       updateFooterStatus();
     }
@@ -1307,70 +1197,45 @@
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
       const meal = ONBIT_MEAL_DB[`${mm}-${dd}`];
-      const mealHtml = meal ? `<strong>[${meal.kcal}]</strong><br>${meal.menu.join(', ')}` : '오늘 등록된 급식 정보가 없습니다.';
+      const mealHtml = meal ? `<strong>[${meal.kcal}]</strong><br>${meal.menu.join(', ')}` : '급식 정보 없음';
       const ttHtml = db.timetable[now.getDay()] || '주말 휴식일';
-      const memHtml = db.memories.length > 0 ? db.memories.map(m => `• ${m.text}`).join('<br>') : '저장된 메모가 없습니다.';
-
+      const memHtml = db.memories.length > 0 ? db.memories.map(m => `• ${m.text}`).join('<br>') : '메모 없음';
       document.getElementById('newspaper-content').innerHTML = `
         <div class="paper-masthead">
           <div class="paper-title">THE J.A.R.V.I.S. DAILY</div>
-          <div class="paper-meta">
-            <span>온빛초 · 국사/영어 사전판</span>
-            <span>${dateStr}</span>
-            <span>독자: ${db.userName || '주인'} 님</span>
-          </div>
+          <div class="paper-meta"><span>온빛초 특보</span><span>${dateStr}</span><span>${db.userName || '주인'} 님</span></div>
         </div>
-        <div class="paper-headline">속보: ${db.userName || '주인'} 님을 위한 데일리 브리핑 & 학습 신문</div>
+        <div class="paper-headline">오늘의 급식·시간표·메모 신문</div>
         <div class="paper-grid">
-          <div class="paper-box"><h4>🍽 오늘의 온빛초 급식</h4><div>${mealHtml}</div></div>
-          <div class="paper-box"><h4>📜 오늘의 한국사·영어 한마디</h4><div>국사: 훈민정음(1446 반포)<br>영어: brave(용감한), curious(궁금한)</div></div>
-          <div class="paper-box"><h4>📚 오늘의 시간표</h4><div>${ttHtml}</div></div>
-          <div class="paper-box"><h4>🧠 장기 기억 메모</h4><div>${memHtml}</div></div>
+          <div class="paper-box"><h4>🍽 급식</h4><div>${mealHtml}</div></div>
+          <div class="paper-box"><h4>📚 시간표</h4><div>${ttHtml}</div></div>
+          <div class="paper-box"><h4>🧠 기억 메모</h4><div>${memHtml}</div></div>
+          <div class="paper-box"><h4>🏆 게임 점수</h4><div>${db.gameScore} PTS</div></div>
         </div>
-        <div class="modal-actions">
-          <button class="hud-btn" type="button" onclick="closeNewspaperUI()">지면 닫기</button>
-        </div>
+        <div class="modal-actions"><button class="hud-btn" type="button" onclick="closeNewspaperUI()">닫기</button></div>
       `;
       document.getElementById('newspaper-modal').classList.remove('hidden');
-      addLog('신문 UI 열람', 'info');
     }
+    function closeNewspaperUI() { document.getElementById('newspaper-modal').classList.add('hidden'); }
 
-    function closeNewspaperUI() {
-      document.getElementById('newspaper-modal').classList.add('hidden');
-    }
-
-    /* =========================================================
-       7. 파형, 시계, 로그, 기억 메모
-    ========================================================= */
     const canvas = document.getElementById('visualizer-canvas');
     const ctx = canvas.getContext('2d');
     let phase = 0;
-
     function renderVisualizer() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (db.sleepMode) {
-        requestAnimationFrame(renderVisualizer);
-        return;
-      }
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const baseRadius = 82;
-      const bars = 52;
+      if (db.sleepMode) { requestAnimationFrame(renderVisualizer); return; }
+      const cx = canvas.width / 2, cy = canvas.height / 2, baseRadius = 82, bars = 52;
       const primaryColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#00f0ff';
       const accentColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#52ffa8';
       phase += 0.08;
-
       for (let i = 0; i < bars; i++) {
         const angle = (i / bars) * Math.PI * 2;
-        const amp = (runtime.isListening || runtime.isSpeaking)
-          ? Math.abs(Math.sin(phase * 2.8 + i * 0.45)) * 15 + 3
-          : Math.sin(phase + i * 0.3) * 2 + 3;
+        const amp = (runtime.isListening || runtime.isSpeaking) ? Math.abs(Math.sin(phase * 2.8 + i * 0.45)) * 15 + 3 : Math.sin(phase + i * 0.3) * 2 + 3;
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(angle) * baseRadius, cy + Math.sin(angle) * baseRadius);
         ctx.lineTo(cx + Math.cos(angle) * (baseRadius + amp), cy + Math.sin(angle) * (baseRadius + amp));
         ctx.strokeStyle = runtime.isListening ? accentColor : primaryColor;
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        ctx.lineWidth = 2; ctx.stroke();
       }
       requestAnimationFrame(renderVisualizer);
     }
@@ -1380,24 +1245,18 @@
       const now = new Date();
       const pad = (n) => String(n).padStart(2, '0');
       const days = ['일', '월', '화', '수', '목', '금', '토'];
-      document.getElementById('clock-time').textContent =
-        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-      document.getElementById('clock-date').textContent =
-        `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())}(${days[now.getDay()]})`;
-
+      document.getElementById('clock-time').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      document.getElementById('clock-date').textContent = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())}(${days[now.getDay()]})`;
       const elapsed = Math.floor((Date.now() - runtime.startTime) / 1000);
-      document.getElementById('uptime-display').textContent =
-        `UPTIME ${pad(Math.floor(elapsed / 3600))}:${pad(Math.floor((elapsed % 3600) / 60))}:${pad(elapsed % 60)}`;
+      document.getElementById('uptime-display').textContent = `UPTIME ${pad(Math.floor(elapsed / 3600))}:${pad(Math.floor((elapsed % 3600) / 60))}:${pad(elapsed % 60)}`;
     }
-    setInterval(updateClock, 1000);
-    updateClock();
+    setInterval(updateClock, 1000); updateClock();
 
     function addLog(message, type = 'info') {
       const logBox = document.getElementById('activity-log');
-      const timeStr = new Date().toTimeString().split(' ')[0];
       const div = document.createElement('div');
       div.className = `log-entry ${type}`;
-      div.textContent = `${timeStr} ${message}`;
+      div.textContent = `${new Date().toTimeString().split(' ')[0]} ${message}`;
       logBox.insertBefore(div, logBox.firstChild);
       if (logBox.children.length > 28) logBox.removeChild(logBox.lastChild);
     }
@@ -1406,14 +1265,10 @@
       const list = document.getElementById('memory-list');
       document.getElementById('memory-count').textContent = `${db.memories.length}건`;
       if (db.memories.length === 0) {
-        list.innerHTML = '<div style="color:var(--text-muted); font-size:0.72rem;">"~기억해 둬"라고 말하면 저장됩니다.</div>';
-        return;
+        list.innerHTML = '<div style="color:var(--text-muted); font-size:0.72rem;">"~기억해 둬"라고 말하면 저장됩니다.</div>'; return;
       }
       list.innerHTML = db.memories.map((m, idx) => `
-        <div class="memory-item">
-          <span title="${m.text}">• ${m.text}</span>
-          <span class="memory-del" onclick="deleteMemory(${idx})">✕</span>
-        </div>
+        <div class="memory-item"><span>• ${m.text}</span><span class="memory-del" onclick="deleteMemory(${idx})">✕</span></div>
       `).join('');
     }
 
@@ -1422,39 +1277,22 @@
       if (!clean) return false;
       db.memories.unshift({ text: clean });
       if (db.memories.length > 20) db.memories.pop();
-      savePersistentDB(db);
-      renderMemories();
-      addLog(`기억 저장: ${clean}`, 'ok');
-      return clean;
+      savePersistentDB(db); renderMemories(); return clean;
     }
-
-    function deleteMemory(idx) {
-      db.memories.splice(idx, 1);
-      savePersistentDB(db);
-      renderMemories();
-    }
+    function deleteMemory(idx) { db.memories.splice(idx, 1); savePersistentDB(db); renderMemories(); }
 
     function setCoreState(mode, labelText) {
       if (db.sleepMode) {
         document.getElementById('core-wrapper').className = 'core-wrapper';
-        document.getElementById('status-label').textContent = 'SLEEP MODE';
-        return;
+        document.getElementById('status-label').textContent = 'SLEEP MODE'; return;
       }
       document.getElementById('core-wrapper').className = 'core-wrapper ' + (mode || '');
       document.getElementById('status-label').textContent = labelText || 'READY';
     }
 
-    /* =========================================================
-       8. 고속 음성 합성 & 음성 인식
-    ========================================================= */
     let cachedVoices = [];
-    function loadVoices() {
-      if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices();
-    }
-    if ('speechSynthesis' in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
+    function loadVoices() { if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices(); }
+    if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
 
     function pickBestKoreanVoice(preferMale) {
       const koVoices = cachedVoices.filter(v => v.lang.toLowerCase().includes('ko'));
@@ -1462,25 +1300,15 @@
       const priority = preferMale
         ? ['InJoon', 'Hyunsu', 'BongJin', 'Google 한국의', 'Yuna', 'Sora', 'Natural', 'Online', 'Samsung']
         : ['SunHi', 'Yuna', 'Sora', 'Google 한국의', 'Natural', 'Online', 'Samsung'];
-      for (const kw of priority) {
-        const found = koVoices.find(v => v.name.includes(kw));
-        if (found) return found;
-      }
+      for (const kw of priority) { const f = koVoices.find(v => v.name.includes(kw)); if (f) return f; }
       return koVoices.find(v => !v.name.includes('Heami')) || koVoices[0];
     }
 
     async function speak(text, onFinishedCallback = null) {
       stopSpeaking(true);
-      if (db.sleepMode) {
-        if (onFinishedCallback) onFinishedCallback();
-        return;
-      }
+      if (db.sleepMode) { if (onFinishedCallback) onFinishedCallback(); return; }
       const cleanText = text.replace(/[*#`\[\]•]/g, '').replace(/\n+/g, '. ').trim();
-      if (!cleanText) {
-        if (onFinishedCallback) onFinishedCallback();
-        return;
-      }
-
+      if (!cleanText) { if (onFinishedCallback) onFinishedCallback(); return; }
       runtime.isSpeaking = true;
 
       if (db.openaiKey) {
@@ -1489,7 +1317,7 @@
           const res = await fetch('https://api.openai.com/v1/audio/speech', {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${db.openaiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model: 'tts-1', voice: db.voiceType || 'onyx', input: cleanText.slice(0, 500), speed: 1.12 })
+            body: JSON.stringify({ model: 'tts-1', voice: db.voiceType || 'onyx', input: cleanText.slice(0, 500), speed: 1.15 })
           });
           if (res.ok) {
             const blob = await res.blob();
@@ -1497,24 +1325,17 @@
             const audio = new Audio(audioUrl);
             runtime.currentAudio = audio;
             audio.onended = () => {
-              URL.revokeObjectURL(audioUrl);
-              runtime.isSpeaking = false;
+              URL.revokeObjectURL(audioUrl); runtime.isSpeaking = false;
               setCoreState(runtime.isListening ? 'listening' : '', runtime.isListening ? 'LISTENING' : 'READY');
               if (onFinishedCallback) onFinishedCallback();
             };
-            await audio.play();
-            return;
+            await audio.play(); return;
           }
         } catch (e) {}
       }
 
-      if (!('speechSynthesis' in window)) {
-        runtime.isSpeaking = false;
-        if (onFinishedCallback) onFinishedCallback();
-        return;
-      }
+      if (!('speechSynthesis' in window)) { runtime.isSpeaking = false; if (onFinishedCallback) onFinishedCallback(); return; }
       if (cachedVoices.length === 0) loadVoices();
-
       const preferMale = (db.voiceType === 'onyx' || db.voiceType === 'echo');
       const bestVoice = pickBestKoreanVoice(preferMale);
       const sentences = cleanText.match(/[^.!?]+[.!?]?/g) || [cleanText];
@@ -1524,19 +1345,16 @@
         if (!runtime.isSpeaking || db.sleepMode || idx >= sentences.length) {
           runtime.isSpeaking = false;
           setCoreState(runtime.isListening ? 'listening' : '', runtime.isListening ? 'LISTENING' : 'READY');
-          if (onFinishedCallback) onFinishedCallback();
-          return;
+          if (onFinishedCallback) onFinishedCallback(); return;
         }
         const chunk = sentences[idx++].trim();
         if (!chunk) { playNext(); return; }
         const utt = new SpeechSynthesisUtterance(chunk);
         utt.lang = 'ko-KR';
         if (bestVoice) utt.voice = bestVoice;
-        utt.rate = 1.14;
-        utt.pitch = preferMale ? 0.96 : 1.03;
+        utt.rate = 1.15; utt.pitch = preferMale ? 0.96 : 1.03;
         utt.onstart = () => setCoreState('speaking', 'SPEAKING');
-        utt.onend = playNext;
-        utt.onerror = playNext;
+        utt.onend = playNext; utt.onerror = playNext;
         window.speechSynthesis.speak(utt);
       }
       playNext();
@@ -1544,165 +1362,97 @@
 
     function stopSpeaking(silent = false) {
       runtime.isSpeaking = false;
-      if (runtime.currentAudio) {
-        runtime.currentAudio.pause();
-        runtime.currentAudio = null;
-      }
+      if (runtime.currentAudio) { runtime.currentAudio.pause(); runtime.currentAudio = null; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      if (!silent) {
-        setCoreState('', 'READY');
-        addLog('음성 중단', 'warn');
-      }
+      if (!silent) { setCoreState('', 'READY'); addLog('음성 중단', 'warn'); }
     }
 
     function testVoice() {
-      const wasSleep = db.sleepMode;
-      db.sleepMode = false;
+      const wasSleep = db.sleepMode; db.sleepMode = false;
       const tempName = document.getElementById('setting-username').value.trim() || db.userName || '주인';
       db.voiceType = document.getElementById('setting-voice-type').value;
-      const tempOpenAi = document.getElementById('setting-openai-key').value.trim();
-      if (tempOpenAi) db.openaiKey = tempOpenAi;
-      speak(`어서 오세요, ${tempName} 님. 빠른 음성 테스트입니다.`, () => { db.sleepMode = wasSleep; });
+      speak(`어서 오세요, ${tempName} 님.`, () => { db.sleepMode = wasSleep; });
     }
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
-
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
-      recognition.lang = 'ko-KR';
-      recognition.interimResults = false;
-      recognition.continuous = false;
-
+      recognition.lang = 'ko-KR'; recognition.interimResults = false; recognition.continuous = false;
       recognition.onstart = () => {
-        runtime.isListening = true;
-        document.getElementById('mic-btn').classList.add('active');
-        updateFooterStatus();
-        setCoreState('listening', runtime.wakeWordMode && !runtime.awaitingWakeCommand ? 'WAKE STANDBY' : 'LISTENING');
+        runtime.isListening = true; document.getElementById('mic-btn').classList.add('active');
+        updateFooterStatus(); setCoreState('listening', 'LISTENING');
       };
-
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript.trim();
-        addLog(`음성: "${transcript}"`, 'info');
         if (db.sleepMode) {
-          if (transcript.includes('깨어나') || transcript.includes('수면') || transcript.includes('해제') || transcript.includes('자비스')) {
-            toggleSleepMode(false);
-          }
+          if (transcript.includes('깨어나') || transcript.includes('수면') || transcript.includes('해제') || transcript.includes('자비스')) toggleSleepMode(false);
           return;
         }
         if (runtime.wakeWordMode && !runtime.awaitingWakeCommand) {
           if (transcript.includes('자비스')) {
             const afterWake = transcript.replace(/.*자비스[야,님]?\s*/, '').trim();
-            if (afterWake.length > 0) {
-              processCommand(afterWake);
-            } else {
+            if (afterWake.length > 0) processCommand(afterWake);
+            else {
               runtime.awaitingWakeCommand = true;
-              const ack = `네, ${db.userName} 님.`;
-              document.getElementById('ai-response').innerText = ack;
-              speak(ack, () => { if (runtime.wakeWordMode) try { recognition.start(); } catch (e) {} });
+              speak('네.', () => { if (runtime.wakeWordMode) try { recognition.start(); } catch (e) {} });
             }
           }
         } else {
-          runtime.awaitingWakeCommand = false;
-          processCommand(transcript);
+          runtime.awaitingWakeCommand = false; processCommand(transcript);
         }
       };
-
       recognition.onerror = () => { runtime.isListening = false; };
       recognition.onend = () => {
-        runtime.isListening = false;
-        document.getElementById('mic-btn').classList.remove('active');
-        updateFooterStatus();
-        if (!runtime.isSpeaking) setCoreState('', 'READY');
+        runtime.isListening = false; document.getElementById('mic-btn').classList.remove('active');
+        updateFooterStatus(); if (!runtime.isSpeaking) setCoreState('', 'READY');
         if (runtime.wakeWordMode && !runtime.isSpeaking && !db.sleepMode) {
-          setTimeout(() => {
-            if (runtime.wakeWordMode && !runtime.isListening && !runtime.isSpeaking && !db.sleepMode) {
-              try { recognition.start(); } catch (e) {}
-            }
-          }, 180);
+          setTimeout(() => { if (runtime.wakeWordMode && !runtime.isListening && !runtime.isSpeaking && !db.sleepMode) try { recognition.start(); } catch (e) {} }, 180);
         }
       };
     }
 
     function updateFooterStatus() {
-      document.getElementById('mic-status').textContent =
-        `MIC: ${runtime.isListening ? 'ON' : 'OFF'} | WAKE: ${runtime.wakeWordMode ? 'ON' : 'OFF'}`;
+      document.getElementById('mic-status').textContent = `MIC: ${runtime.isListening ? 'ON' : 'OFF'} | WAKE: ${runtime.wakeWordMode ? 'ON' : 'OFF'}`;
     }
-
     function toggleMic() {
       if (db.sleepMode) { toggleSleepMode(false); return; }
       if (!recognition) { alert('음성 인식을 지원하지 않는 브라우저입니다.'); return; }
-      if (runtime.isListening) {
-        runtime.wakeWordMode = false;
-        document.getElementById('wake-btn').classList.remove('active');
-        recognition.stop();
-      } else {
-        stopSpeaking(true);
-        runtime.awaitingWakeCommand = true;
-        recognition.start();
-      }
+      if (runtime.isListening) { runtime.wakeWordMode = false; document.getElementById('wake-btn').classList.remove('active'); recognition.stop(); }
+      else { stopSpeaking(true); runtime.awaitingWakeCommand = true; recognition.start(); }
     }
-
     function toggleWakeMode() {
       if (!recognition) { alert('음성 인식을 지원하지 않는 브라우저입니다.'); return; }
       if (db.sleepMode) toggleSleepMode(false);
-      runtime.wakeWordMode = !runtime.wakeWordMode;
-      runtime.awaitingWakeCommand = false;
+      runtime.wakeWordMode = !runtime.wakeWordMode; runtime.awaitingWakeCommand = false;
       const btn = document.getElementById('wake-btn');
-      if (runtime.wakeWordMode) {
-        btn.classList.add('active');
-        addLog('호출어 대기 ON', 'ok');
-        speak('호출어 대기 모드를 켰습니다.', () => { try { recognition.start(); } catch (e) {} });
-      } else {
-        btn.classList.remove('active');
-        recognition.stop();
-        addLog('호출어 대기 OFF', 'warn');
-      }
+      if (runtime.wakeWordMode) { btn.classList.add('active'); speak('호출어 대기 켰습니다.', () => { try { recognition.start(); } catch (e) {} }); }
+      else { btn.classList.remove('active'); recognition.stop(); }
       updateFooterStatus();
     }
-
     document.getElementById('core-wrapper').addEventListener('click', toggleMic);
 
-    /* =========================================================
-       9. 타이머 / 급식 / 날씨 / 시간표
-    ========================================================= */
     function startTimer(minutes) {
       cancelTimer(true);
-      const ms = Math.round(minutes * 60 * 1000);
-      runtime.timerEndTime = Date.now() + ms;
+      runtime.timerEndTime = Date.now() + Math.round(minutes * 60 * 1000);
       document.getElementById('timer-hud').classList.add('active');
-
       function tick() {
         const remain = runtime.timerEndTime - Date.now();
         if (remain <= 0) {
           cancelTimer(true);
-          const msg = `${db.userName} 님, ${minutes}분 타이머가 끝났습니다.`;
-          document.getElementById('ai-response').innerText = msg;
-          addLog(`${minutes}분 타이머 완료`, 'ok');
-          speak(msg);
-          return;
+          const msg = `${minutes}분 타이머가 끝났습니다.`;
+          document.getElementById('ai-response').innerText = msg; speak(msg); return;
         }
         const totalSec = Math.ceil(remain / 1000);
-        const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
-        const s = String(totalSec % 60).padStart(2, '0');
-        document.getElementById('timer-display').textContent = `${m}:${s}`;
+        document.getElementById('timer-display').textContent = `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
       }
-      tick();
-      runtime.timerInterval = setInterval(tick, 500);
-      addLog(`${minutes}분 타이머 시작`, 'ok');
-      return `${db.userName} 님, ${minutes}분 타이머를 시작했습니다.`;
+      tick(); runtime.timerInterval = setInterval(tick, 500);
+      return `${minutes}분 타이머를 시작했습니다.`;
     }
-
     function cancelTimer(silent = false) {
-      if (runtime.timerInterval) {
-        clearInterval(runtime.timerInterval);
-        runtime.timerInterval = null;
-      }
+      if (runtime.timerInterval) { clearInterval(runtime.timerInterval); runtime.timerInterval = null; }
       document.getElementById('timer-hud').classList.remove('active');
-      if (!silent) {
-        addLog('타이머 취소', 'warn');
-        speak('타이머를 취소했습니다.');
-      }
+      if (!silent) speak('타이머를 취소했습니다.');
     }
 
     function resolveTargetDate(queryText) {
@@ -1711,10 +1461,7 @@
       else if (queryText.includes('모레')) target.setDate(target.getDate() + 2);
       else {
         const m = queryText.match(/(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일/);
-        if (m) {
-          if (m[1]) target.setMonth(Number(m[1]) - 1);
-          target.setDate(Number(m[2]));
-        }
+        if (m) { if (m[1]) target.setMonth(Number(m[1]) - 1); target.setDate(Number(m[2])); }
       }
       return target;
     }
@@ -1726,61 +1473,22 @@
       const key = `${mm}-${dd}`;
       const days = ['일', '월', '화', '수', '목', '금', '토'];
       const dateDisplay = `${Number(mm)}월 ${Number(dd)}일(${days[targetDate.getDay()]})`;
-
       if (ONBIT_MEAL_DB[key]) {
         const info = ONBIT_MEAL_DB[key];
-        return `${db.userName} 님, ${dateDisplay} 온빛초등학교 중식 메뉴입니다. (${info.kcal})\n• ${info.menu.join('\n• ')}`;
+        return `${dateDisplay} 온빛초 급식 (${info.kcal}): ${info.menu.join(', ')}입니다.`;
       }
-      if (targetDate.getDay() === 0 || targetDate.getDay() === 6) {
-        return `${db.userName} 님, ${dateDisplay}은 주말이라 급식이 없습니다.`;
-      }
-      return `${db.userName} 님, ${dateDisplay}에 등록된 온빛초등학교 급식 정보가 없습니다.`;
-    }
-
-    function dfsXyConv(lat, lon) {
-      const RE = 6371.00877, GRID = 5.0, SLAT1 = 30.0, SLAT2 = 60.0, OLON = 126.0, OLAT = 38.0, XO = 43, YO = 136;
-      const DEGRAD = Math.PI / 180.0, re = RE / GRID;
-      const slat1 = SLAT1 * DEGRAD, slat2 = SLAT2 * DEGRAD, olon = OLON * DEGRAD, olat = OLAT * DEGRAD;
-      let sn = Math.log(Math.cos(slat1) / Math.cos(slat2)) / Math.log(Math.tan(Math.PI * 0.25 + slat2 * 0.5) / Math.tan(Math.PI * 0.25 + slat1 * 0.5));
-      let sf = Math.pow(Math.tan(Math.PI * 0.25 + slat1 * 0.5), sn) * Math.cos(slat1) / sn;
-      let ro = re * sf / Math.pow(Math.tan(Math.PI * 0.25 + olat * 0.5), sn);
-      let ra = re * sf / Math.pow(Math.tan(Math.PI * 0.25 + lat * DEGRAD * 0.5), sn);
-      let theta = lon * DEGRAD - olon;
-      if (theta > Math.PI) theta -= 2.0 * Math.PI;
-      if (theta < -Math.PI) theta += 2.0 * Math.PI;
-      theta *= sn;
-      return { nx: Math.floor(ra * Math.sin(theta) + XO + 0.5), ny: Math.floor(ro - ra * Math.cos(theta) + YO + 0.5) };
+      if (targetDate.getDay() === 0 || targetDate.getDay() === 6) return `${dateDisplay}은 주말이라 급식이 없습니다.`;
+      return `${dateDisplay} 급식 정보가 없습니다.`;
     }
 
     async function fetchKmaWeather() {
       const coords = runtime.cachedCoords;
-      const grid = dfsXyConv(coords.lat, coords.lon);
-
-      if (db.kmaKey) {
-        try {
-          const now = new Date();
-          now.setMinutes(now.getMinutes() - 40);
-          const baseDate = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
-          const baseTime = `${String(now.getHours()).padStart(2, '0')}00`;
-          const url = `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getUltraSrtNcst?serviceKey=${encodeURIComponent(db.kmaKey)}&pageNo=1&numOfRows=10&dataType=JSON&base_date=${baseDate}&base_time=${baseTime}&nx=${grid.nx}&ny=${grid.ny}`;
-          const res = await fetch(url);
-          const data = await res.json();
-          const items = data.response?.body?.items?.item || [];
-          if (items.length > 0) {
-            const map = {};
-            items.forEach((it) => { map[it.category] = it.obsrValue; });
-            return `${db.userName} 님, ${coords.label} 기상청 실시간 날씨입니다. 기온 ${map.T1H}도, 습도 ${map.REH}퍼센트, 풍속 초속 ${map.WSD}미터입니다.`;
-          }
-        } catch (e) {}
-      }
-
       try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FSeoul`);
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FSeoul`);
         const data = await res.json();
-        const cur = data.current;
-        return `${db.userName} 님, ${coords.label} 실시간 날씨입니다. 현재 기온 ${cur.temperature_2m}도, 습도 ${cur.relative_humidity_2m}퍼센트, 풍속 시속 ${cur.wind_speed_10m}킬로미터입니다.`;
+        return `${coords.label} 현재 기온 ${data.current.temperature_2m}도, 습도 ${data.current.relative_humidity_2m}퍼센트입니다.`;
       } catch (e) {
-        return `${db.userName} 님, 기상 서버 연결이 지연되고 있습니다.`;
+        return '날씨 정보를 불러오지 못했습니다.';
       }
     }
 
@@ -1789,97 +1497,54 @@
       const dayIdx = target.getDay();
       const days = ['일', '월', '화', '수', '목', '금', '토'];
       const label = queryText.includes('내일') ? '내일' : '오늘';
-      if (dayIdx === 0 || dayIdx === 6) {
-        return `${db.userName} 님, ${label}(${days[dayIdx]}요일)은 주말이라 수업이 없습니다.`;
-      }
-      return `${db.userName} 님, ${label}(${days[dayIdx]}요일) 시간표 및 준비물입니다.\n• ${db.timetable[dayIdx] || '설정에서 입력해 주세요.'}`;
+      if (dayIdx === 0 || dayIdx === 6) return `${label}(${days[dayIdx]}요일)은 주말입니다.`;
+      return `${label}(${days[dayIdx]}요일) 시간표는 ${db.timetable[dayIdx] || '미등록'}입니다.`;
     }
 
-    /* =========================================================
-       10. 통합 명령 처리 (즉시 응답)
-    ========================================================= */
     async function processCommand(rawText) {
       const text = rawText.trim();
       if (!text) return;
-
       document.getElementById('user-transcript').textContent = `「${text}」`;
 
       if (db.sleepMode) {
-        if (text.includes('깨어나') || text.includes('수면') || text.includes('해제') || text.includes('자비스')) {
-          toggleSleepMode(false);
-        }
+        if (text.includes('깨어나') || text.includes('수면') || text.includes('해제') || text.includes('자비스')) toggleSleepMode(false);
         return;
       }
 
-      if (text.includes('신문')) {
-        openNewspaperUI();
-        speak(`신문 지면을 열었습니다, ${db.userName} 님.`);
-        return;
-      }
-      if (text.includes('게임') || text.includes('퀴즈') || text.includes('스무고개')) {
-        openGameUI();
-        speak(`게임 화면을 열었습니다, ${db.userName} 님.`);
-        return;
-      }
-      if (text.includes('수면모드') || text.includes('수면 모드')) {
-        toggleSleepMode(true);
-        return;
-      }
-      if (text.includes('급식모드') || text.includes('급식 모드')) {
-        await toggleMealMode(!text.includes('끄') && !text.includes('해제'));
-        return;
-      }
-      if (text.includes('하우스 파티') || text.includes('전투 모드') || text.includes('레드 알람')) {
-        db.theme = 'combat'; savePersistentDB(db); syncModeUI();
-        const msg = `전투 프로토콜 가동, ${db.userName} 님.`;
-        document.getElementById('ai-response').innerText = msg; speak(msg); return;
-      }
-      if (text.includes('스텔스') || text.includes('야간 모드')) {
-        db.theme = 'stealth'; savePersistentDB(db); syncModeUI();
-        const msg = `스텔스 모드 가동, ${db.userName} 님.`;
-        document.getElementById('ai-response').innerText = msg; speak(msg); return;
-      }
-      if (text.includes('기본 모드') || text.includes('프로토콜 해제')) {
-        db.theme = 'default'; savePersistentDB(db); syncModeUI();
-        const msg = `기본 모드 복귀, ${db.userName} 님.`;
-        document.getElementById('ai-response').innerText = msg; speak(msg); return;
-      }
+      if (text.includes('신문')) { openNewspaperUI(); speak('신문 지면을 열었습니다.'); return; }
+      if (text.includes('게임') || text.includes('퀴즈') || text.includes('스무고개')) { openGameUI(); speak('게임 화면을 열었습니다.'); return; }
+      if (text.includes('수면모드') || text.includes('수면 모드')) { toggleSleepMode(true); return; }
+      if (text.includes('급식모드') || text.includes('급식 모드')) { await toggleMealMode(!text.includes('끄') && !text.includes('해제')); return; }
       if (text.includes('기억해')) {
         const saved = addMemory(text);
-        const msg = saved ? `"${saved}" 저장 완료했습니다, ${db.userName} 님.` : '기억할 내용을 말씀해 주세요.';
+        const msg = saved ? `"${saved}" 기억했습니다.` : '기억할 내용을 말씀해 주세요.';
         document.getElementById('ai-response').innerText = msg; speak(msg); return;
       }
       if (text.includes('타이머')) {
         const minMatch = text.match(/(\d+)\s*분/);
-        const secMatch = text.match(/(\d+)\s*초/);
-        const msg = minMatch ? startTimer(Number(minMatch[1])) : secMatch ? startTimer(Number(secMatch[1]) / 60) : startTimer(5);
+        const msg = minMatch ? startTimer(Number(minMatch[1])) : startTimer(5);
         document.getElementById('ai-response').innerText = msg; speak(msg); return;
       }
       if (text.includes('노래') || text.includes('음악') || text.includes('추천')) {
         const songMsg = pickSongs(text);
-        document.getElementById('ai-response').innerText = songMsg;
-        addLog('노래 큐레이션', 'ok'); speak(songMsg); return;
+        document.getElementById('ai-response').innerText = songMsg; speak(songMsg); return;
       }
       if (text.includes('급식')) {
         const mealMsg = await fetchOnbitMeal(text);
-        document.getElementById('ai-response').innerText = mealMsg;
-        addLog('급식 출력', 'ok'); speak(mealMsg); return;
+        document.getElementById('ai-response').innerText = mealMsg; speak(mealMsg); return;
       }
       if (text.includes('날씨')) {
         const weatherMsg = await fetchKmaWeather();
-        document.getElementById('ai-response').innerText = weatherMsg;
-        addLog('날씨 출력', 'ok'); speak(weatherMsg); return;
+        document.getElementById('ai-response').innerText = weatherMsg; speak(weatherMsg); return;
       }
       if (text.includes('시간표') || text.includes('준비물')) {
         const ttMsg = getTimetableReport(text);
-        document.getElementById('ai-response').innerText = ttMsg;
-        addLog('시간표 출력', 'ok'); speak(ttMsg); return;
+        document.getElementById('ai-response').innerText = ttMsg; speak(ttMsg); return;
       }
 
-      const instantReply = universalInstantAI(text);
-      document.getElementById('ai-response').innerText = instantReply;
-      addLog('즉시 AI 응답', 'ok');
-      speak(instantReply);
+      const reply = crispInstantAI(text);
+      document.getElementById('ai-response').innerText = reply;
+      speak(reply);
     }
 
     function handleQuickCommand(num) {
@@ -1895,10 +1560,8 @@
 
     function sendChatInput() {
       const input = document.getElementById('cmd-input');
-      const val = input.value;
-      input.value = '';
+      const val = input.value; input.value = '';
       if (!val.trim()) { input.focus(); return; }
-      addLog(`채팅: "${val}"`, 'info');
       processCommand(val);
     }
 
@@ -1906,40 +1569,21 @@
       if (e.key === 'Enter') { e.preventDefault(); sendChatInput(); }
     });
 
-    /* =========================================================
-       11. 온보딩, 설정, 백업/복원
-    ========================================================= */
     function greetUser() {
-      syncModeUI();
-      renderMemories();
-
-      if (db.sleepMode) {
-        setCoreState('', 'SLEEPING');
-        document.getElementById('ai-response').innerText = `수면모드로 대기 중입니다, ${db.userName} 님.`;
-        return;
-      }
-
-      let greeting = `어서 오세요, ${db.userName} 님. 무엇을 도와드릴까요?`;
-      if (db.mealMode) greeting = `급식모드로 접속하셨습니다, ${db.userName} 님.`;
-      else if (db.memories.length > 0) greeting += `\n기억 메모: ${db.memories[0].text}`;
-
+      syncModeUI(); renderMemories();
+      if (db.sleepMode) { setCoreState('', 'SLEEPING'); document.getElementById('ai-response').innerText = '수면모드입니다.'; return; }
+      const greeting = `어서 오세요, ${db.userName} 님.`;
       document.getElementById('ai-response').innerText = greeting;
-      addLog(`인증 완료: ${db.userName}`, 'ok');
-      speak(greeting);
+      addLog(`인증 완료: ${db.userName}`, 'ok'); speak(greeting);
     }
 
     function saveOnboarding() {
       const nameInput = document.getElementById('onboarding-name').value.trim();
       if (!nameInput) { alert('성함 또는 별명을 입력해 주세요.'); return; }
-      db.userName = nameInput;
-      savePersistentDB(db);
-      document.getElementById('onboarding-modal').classList.add('hidden');
-      greetUser();
+      db.userName = nameInput; savePersistentDB(db);
+      document.getElementById('onboarding-modal').classList.add('hidden'); greetUser();
     }
-
-    document.getElementById('onboarding-name').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') saveOnboarding();
-    });
+    document.getElementById('onboarding-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveOnboarding(); });
 
     function openSettings() {
       document.getElementById('setting-username').value = db.userName;
@@ -1952,14 +1596,11 @@
       for (let d = 1; d <= 5; d++) document.getElementById(`tt-${d}`).value = db.timetable[d] || '';
       document.getElementById('settings-modal').classList.remove('hidden');
     }
-
     function closeSettings() { document.getElementById('settings-modal').classList.add('hidden'); }
-
     function applyPersonaPreset() {
       const preset = document.getElementById('setting-persona-preset').value;
       if (PERSONA_PRESETS[preset]) document.getElementById('setting-persona-prompt').value = PERSONA_PRESETS[preset];
     }
-
     function saveSettings() {
       const newName = document.getElementById('setting-username').value.trim();
       if (newName) db.userName = newName;
@@ -1970,49 +1611,34 @@
       db.openaiKey = document.getElementById('setting-openai-key').value.trim();
       db.kmaKey = document.getElementById('setting-kma-key').value.trim();
       for (let d = 1; d <= 5; d++) db.timetable[d] = document.getElementById(`tt-${d}`).value.trim();
-      savePersistentDB(db);
-      syncModeUI();
-      closeSettings();
-      addLog('설정 저장 완료', 'ok');
+      savePersistentDB(db); syncModeUI(); closeSettings();
       speak(`설정이 저장되었습니다, ${db.userName} 님.`);
     }
 
     function exportBackupData() {
       const jsonStr = JSON.stringify(db);
-      navigator.clipboard?.writeText(jsonStr).then(() => alert('백업 데이터가 클립보드에 복사되었습니다.'))
-        .catch(() => prompt('백업 코드를 복사하세요:', jsonStr));
+      navigator.clipboard?.writeText(jsonStr).then(() => alert('백업 데이터가 복사되었습니다.')).catch(() => prompt('백업 코드:', jsonStr));
     }
-
     function importBackupData() {
-      const input = prompt('백업 JSON 코드를 붙여넣어 주세요:');
+      const input = prompt('백업 JSON 코드를 붙여넣으세요:');
       if (!input) return;
-      try {
-        db = { ...DEFAULT_DB, ...JSON.parse(input) };
-        savePersistentDB(db);
-        location.reload();
-      } catch (e) { alert('올바른 백업 코드가 아닙니다.'); }
+      try { db = { ...DEFAULT_DB, ...JSON.parse(input) }; savePersistentDB(db); location.reload(); }
+      catch (e) { alert('올바른 백업 코드가 아닙니다.'); }
     }
-
     function resetSystem() {
       stopSpeaking();
-      if (confirm('저장된 이름, 점수, 기억 메모를 모두 초기화할까요?')) {
-        localStorage.removeItem(MASTER_STORAGE_KEY);
-        location.reload();
-      }
+      if (confirm('모두 초기화할까요?')) { localStorage.removeItem(MASTER_STORAGE_KEY); location.reload(); }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      addLog('자비스 v5.0 즉시 응답 가동', 'ok');
-      syncModeUI();
+      addLog('자비스 v5.1 준비 완료', 'ok'); syncModeUI();
       if (!db.userName) {
         const welcomePrompt = '어서 오세요, 주인님. 성함을 알려주세요.';
         document.getElementById('ai-response').innerText = welcomePrompt;
         document.getElementById('onboarding-modal').classList.remove('hidden');
         setTimeout(() => document.getElementById('onboarding-name').focus(), 100);
         speak(welcomePrompt);
-      } else {
-        greetUser();
-      }
+      } else { greetUser(); }
     });
   </script>
 </body>
