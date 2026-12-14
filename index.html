@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>J.A.R.V.I.S. - AI Voice Assistant</title>
+  <title>J.A.R.V.I.S. OS v2.0 - AI Voice Assistant</title>
   <style>
     :root {
       --bg-color: #03070c;
-      --panel-bg: rgba(8, 22, 36, 0.72);
-      --cyan: #00f0ff;
-      --cyan-dim: rgba(0, 240, 255, 0.25);
-      --cyan-glow: rgba(0, 240, 255, 0.6);
+      --panel-bg: rgba(8, 22, 36, 0.76);
+      --primary: #00f0ff;
+      --primary-dim: rgba(0, 240, 255, 0.25);
+      --primary-glow: rgba(0, 240, 255, 0.65);
+      --accent: #52ffa8;
       --warn: #ff4d4d;
       --text-main: #e6f7ff;
       --text-muted: #6c9bb0;
@@ -18,18 +19,37 @@
       --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* 프로토콜 테마 오버라이드 */
+    body.theme-combat {
+      --bg-color: #0d0303;
+      --panel-bg: rgba(36, 10, 10, 0.78);
+      --primary: #ff3b3b;
+      --primary-dim: rgba(255, 59, 59, 0.28);
+      --primary-glow: rgba(255, 59, 59, 0.7);
+      --accent: #ffb800;
+      --text-main: #ffeaea;
+      --text-muted: #b06c6c;
     }
+
+    body.theme-stealth {
+      --bg-color: #05040d;
+      --panel-bg: rgba(18, 14, 38, 0.78);
+      --primary: #a855f7;
+      --primary-dim: rgba(168, 85, 247, 0.28);
+      --primary-glow: rgba(168, 85, 247, 0.65);
+      --accent: #38bdf8;
+      --text-main: #f3e8ff;
+      --text-muted: #8b7aa8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-color);
       background-image:
-        radial-gradient(circle at 50% 45%, rgba(0, 140, 180, 0.14) 0%, transparent 60%),
-        radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-        radial-gradient(rgba(0, 240, 255, 0.15) 1px, transparent 1px);
+        radial-gradient(circle at 50% 45%, var(--primary-dim) 0%, transparent 62%),
+        radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        radial-gradient(var(--primary-dim) 1px, transparent 1px);
       background-size: 100% 100%, 90px 90px, 150px 150px;
       background-position: 0 0, 0 0, 45px 65px;
       color: var(--text-main);
@@ -40,6 +60,7 @@
       flex-direction: column;
       justify-content: space-between;
       user-select: none;
+      transition: background-color 0.5s ease, color 0.4s ease;
     }
 
     /* 상단 헤더 */
@@ -47,17 +68,17 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 16px 22px 8px;
+      padding: 14px 22px 6px;
       font-family: var(--font-mono);
-      z-index: 10;
+      z-index: 15;
     }
 
     .brand {
       font-size: 1.15rem;
       font-weight: bold;
       letter-spacing: 0.35em;
-      color: var(--cyan);
-      text-shadow: 0 0 10px var(--cyan-glow);
+      color: var(--primary);
+      text-shadow: 0 0 12px var(--primary-glow);
     }
 
     .sub-tag {
@@ -67,22 +88,34 @@
       letter-spacing: 0.1em;
     }
 
-    .clock-box {
-      text-align: right;
+    /* 상단 중앙 타이머 HUD */
+    .timer-hud {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-bg);
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 15px var(--primary-dim);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+    .timer-hud.active { display: flex; }
+    .timer-hud button {
+      background: none;
+      border: 1px solid var(--warn);
+      color: var(--warn);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
     }
 
-    #clock-time {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: var(--text-main);
-      letter-spacing: 0.08em;
-    }
-
-    #clock-date {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .clock-box { text-align: right; }
+    #clock-time { font-size: 1.15rem; font-weight: bold; color: var(--text-main); letter-spacing: 0.08em; }
+    #clock-date { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
     /* 메인 HUD 영역 */
     main {
@@ -96,38 +129,71 @@
       overflow: hidden;
     }
 
-    /* 좌측 Activity Log */
-    .activity-log {
+    /* 좌측 Activity Log & 장기 기억 패널 */
+    .left-hud {
       position: absolute;
-      top: 10px;
+      top: 8px;
       left: 22px;
-      width: 280px;
-      max-height: 210px;
+      width: 275px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .hud-card {
+      background: rgba(5, 14, 24, 0.55);
+      border-left: 2px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 0 4px 4px 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .hud-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--primary);
+      letter-spacing: 0.14em;
+      margin-bottom: 5px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .activity-log-list {
+      max-height: 145px;
       overflow-y: auto;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      line-height: 1.5;
+      font-size: 0.7rem;
+      line-height: 1.48;
       color: var(--text-muted);
-      pointer-events: none;
-      z-index: 5;
     }
 
-    .activity-log-title {
-      color: var(--cyan);
-      letter-spacing: 0.15em;
-      margin-bottom: 6px;
-      font-weight: bold;
-    }
-
-    .log-entry {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .log-entry.info { color: #5bc0de; }
+    .log-entry { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log-entry.info { color: var(--primary); }
     .log-entry.warn { color: var(--warn); }
-    .log-entry.ok { color: #52ffa8; }
+    .log-entry.ok { color: var(--accent); }
+
+    .memory-list {
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+    .memory-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .memory-del {
+      color: var(--warn);
+      cursor: pointer;
+      font-size: 0.7rem;
+      padding: 0 4px;
+    }
 
     /* 우측 세로 퀵 명령 선택창 */
     .quick-menu {
@@ -137,15 +203,15 @@
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       z-index: 15;
-      width: 195px;
+      width: 205px;
     }
 
     .quick-menu-title {
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      color: var(--cyan);
+      color: var(--primary);
       letter-spacing: 0.15em;
       text-align: right;
       margin-bottom: 2px;
@@ -154,11 +220,11 @@
 
     .quick-btn {
       background: var(--panel-bg);
-      border: 1px solid var(--cyan-dim);
-      border-right: 3px solid var(--cyan);
+      border: 1px solid var(--primary-dim);
+      border-right: 3px solid var(--primary);
       color: var(--text-main);
-      padding: 11px 14px;
-      font-size: 0.84rem;
+      padding: 9px 12px;
+      font-size: 0.82rem;
       text-align: left;
       cursor: pointer;
       border-radius: 4px;
@@ -166,338 +232,261 @@
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
     }
 
     .quick-btn:hover {
-      background: rgba(0, 240, 255, 0.16);
-      border-color: var(--cyan);
+      background: var(--primary-dim);
+      border-color: var(--primary);
       transform: translateX(-4px);
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.28);
+      box-shadow: 0 0 16px var(--primary-dim);
     }
 
     .quick-btn span.num {
       font-family: var(--font-mono);
-      color: var(--cyan);
+      color: var(--primary);
       font-weight: bold;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    /* 아크 리액터 코어 */
+    /* 아크 리액터 코어 + 실시간 파형 캔버스 */
     .core-wrapper {
       position: relative;
-      width: 210px;
-      height: 210px;
+      width: 230px;
+      height: 230px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+
+    #visualizer-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     .ring {
       position: absolute;
       border-radius: 50%;
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 15px var(--cyan-dim), inset 0 0 15px var(--cyan-dim);
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 15px var(--primary-dim), inset 0 0 15px var(--primary-dim);
       transition: all 0.4s ease;
     }
 
-    .ring-outer {
-      width: 200px;
-      height: 200px;
-      border-style: dashed;
-      border-width: 2px;
-      animation: spin-cw 22s linear infinite;
-    }
-
-    .ring-mid {
-      width: 158px;
-      height: 158px;
-      border: 3px dotted var(--cyan);
-      animation: spin-ccw 14s linear infinite;
-    }
-
-    .ring-inner {
-      width: 114px;
-      height: 114px;
-      border: 2px solid rgba(0, 240, 255, 0.7);
-      animation: spin-cw 9s linear infinite;
-    }
+    .ring-outer { width: 184px; height: 184px; border-style: dashed; border-width: 2px; animation: spin-cw 22s linear infinite; }
+    .ring-mid { width: 146px; height: 146px; border: 3px dotted var(--primary); animation: spin-ccw 14s linear infinite; }
+    .ring-inner { width: 106px; height: 106px; border: 2px solid var(--primary); opacity: 0.8; animation: spin-cw 9s linear infinite; }
 
     .core-center {
-      width: 66px;
-      height: 66px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 0%, var(--cyan) 45%, rgba(0, 160, 200, 0.2) 85%, transparent 100%);
-      box-shadow: 0 0 30px var(--cyan), 0 0 60px var(--cyan-glow);
+      background: radial-gradient(circle, #ffffff 0%, var(--primary) 48%, transparent 92%);
+      box-shadow: 0 0 30px var(--primary), 0 0 60px var(--primary-glow);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* 상태별 코어 애니메이션 */
     .core-wrapper.listening .core-center {
-      background: radial-gradient(circle, #ffffff 0%, #52ffa8 50%, rgba(0, 255, 150, 0.2) 90%);
-      box-shadow: 0 0 35px #52ffa8, 0 0 70px rgba(82, 255, 168, 0.7);
+      background: radial-gradient(circle, #ffffff 0%, var(--accent) 52%, transparent 92%);
+      box-shadow: 0 0 35px var(--accent), 0 0 70px var(--accent);
       animation: pulse-fast 0.8s infinite alternate;
     }
 
     .core-wrapper.thinking .ring-outer,
-    .core-wrapper.thinking .ring-mid {
-      animation-duration: 2.2s;
-    }
+    .core-wrapper.thinking .ring-mid { animation-duration: 2s; }
 
-    .core-wrapper.speaking .core-center {
-      animation: speak-wave 0.35s infinite alternate;
-    }
+    .core-wrapper.speaking .core-center { animation: speak-wave 0.32s infinite alternate; }
 
-    @keyframes spin-cw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spin-ccw {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    @keyframes pulse-fast {
-      from { transform: scale(0.95); }
-      to { transform: scale(1.12); }
-    }
-
+    @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulse-fast { from { transform: scale(0.95); } to { transform: scale(1.12); } }
     @keyframes speak-wave {
-      from { transform: scale(0.92); box-shadow: 0 0 25px var(--cyan); }
-      to { transform: scale(1.18); box-shadow: 0 0 55px var(--cyan), 0 0 85px var(--cyan-glow); }
+      from { transform: scale(0.92); box-shadow: 0 0 25px var(--primary); }
+      to { transform: scale(1.18); box-shadow: 0 0 55px var(--primary), 0 0 85px var(--primary-glow); }
     }
 
-    /* 상태 표시 및 응답 출력 영역 */
     .status-label {
       font-family: var(--font-mono);
       font-size: 0.8rem;
       letter-spacing: 0.35em;
-      color: var(--cyan);
-      margin-bottom: 10px;
+      color: var(--primary);
+      margin-bottom: 8px;
       text-transform: uppercase;
     }
 
     .user-transcript {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       min-height: 20px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       text-align: center;
-      max-width: 640px;
+      max-width: 620px;
     }
 
     .ai-response-box {
-      max-width: 660px;
+      max-width: 640px;
       width: 100%;
-      max-height: 155px;
+      max-height: 165px;
       overflow-y: auto;
       text-align: center;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       line-height: 1.65;
       color: var(--text-main);
-      padding: 10px 18px;
-      background: rgba(5, 16, 28, 0.55);
-      border-top: 1px solid rgba(0, 240, 255, 0.18);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      padding: 12px 18px;
+      background: rgba(5, 16, 28, 0.65);
+      border-top: 1px solid var(--primary-dim);
+      border-bottom: 1px solid var(--primary-dim);
       border-radius: 6px;
       user-select: text;
     }
 
-    .ai-response-box::-webkit-scrollbar {
-      width: 4px;
-    }
-    .ai-response-box::-webkit-scrollbar-thumb {
-      background: var(--cyan-dim);
-      border-radius: 4px;
-    }
+    .ai-response-box::-webkit-scrollbar { width: 4px; }
+    .ai-response-box::-webkit-scrollbar-thumb { background: var(--primary-dim); border-radius: 4px; }
 
     /* 하단 컨트롤 바 */
     .control-bar {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 7px;
+      padding: 9px 16px;
       z-index: 20;
       flex-wrap: wrap;
     }
 
     .cmd-input {
-      width: 340px;
-      max-width: 60vw;
-      background: rgba(6, 18, 30, 0.88);
-      border: 1px solid var(--cyan-dim);
+      width: 310px;
+      max-width: 56vw;
+      background: rgba(6, 18, 30, 0.9);
+      border: 1px solid var(--primary-dim);
       color: var(--text-main);
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 4px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
       transition: border-color 0.2s;
     }
 
-    .cmd-input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan-dim);
-    }
+    .cmd-input:focus { border-color: var(--primary); box-shadow: 0 0 10px var(--primary-dim); }
 
     .hud-btn {
-      background: rgba(10, 28, 44, 0.9);
-      border: 1px solid var(--cyan-dim);
+      background: rgba(10, 28, 44, 0.92);
+      border: 1px solid var(--primary-dim);
       color: var(--text-main);
-      padding: 9px 14px;
+      padding: 9px 12px;
       border-radius: 4px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
     }
 
-    .hud-btn:hover {
-      border-color: var(--cyan);
-      background: rgba(0, 240, 255, 0.15);
-    }
+    .hud-btn:hover { border-color: var(--primary); background: var(--primary-dim); }
+    .hud-btn.active { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px var(--primary-dim); }
+    .hud-btn.danger:hover { border-color: var(--warn); color: var(--warn); }
 
-    .hud-btn.active {
-      border-color: #52ffa8;
-      color: #52ffa8;
-      box-shadow: 0 0 10px rgba(82, 255, 168, 0.3);
-    }
-
-    .hud-btn.danger:hover {
-      border-color: var(--warn);
-      color: var(--warn);
-    }
-
-    /* 최하단 상태바 */
     footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 22px 12px;
+      padding: 7px 22px 11px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
-      border-top: 1px solid rgba(0, 240, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .status-online { color: #52ffa8; }
+    .status-online { color: var(--accent); }
 
-    /* 모달 (온보딩 & 설정) */
+    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 12, 0.86);
+      background: rgba(2, 6, 12, 0.88);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 20px;
+      padding: 16px;
     }
 
-    .modal-backdrop.hidden {
-      display: none;
-    }
+    .modal-backdrop.hidden { display: none; }
 
     .modal-card {
       background: #071320;
-      border: 1px solid var(--cyan);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 30px var(--primary-dim);
       border-radius: 8px;
       width: 100%;
-      max-width: 440px;
-      padding: 24px;
+      max-width: 500px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 22px;
       color: var(--text-main);
     }
 
-    .modal-card h2 {
-      font-size: 1.1rem;
-      color: var(--cyan);
-      margin-bottom: 10px;
-      letter-spacing: 0.05em;
-    }
+    .modal-card h2 { font-size: 1.05rem; color: var(--primary); margin-bottom: 10px; letter-spacing: 0.05em; }
+    .modal-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
 
-    .modal-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--cyan);
-      margin-bottom: 5px;
-    }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 0.76rem; color: var(--primary); margin-bottom: 4px; }
+    .form-group small { display: block; font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
       background: #030a12;
-      border: 1px solid var(--cyan-dim);
+      border: 1px solid var(--primary-dim);
       color: var(--text-main);
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 4px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-family: inherit;
       outline: none;
     }
 
-    .form-group textarea {
-      resize: vertical;
-      min-height: 70px;
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .timetable-grid span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 18px;
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 
-    /* 모바일 반응형 조정 */
-    @media (max-width: 820px) {
-      .activity-log {
-        display: none;
-      }
+    @media (max-width: 900px) {
+      .left-hud { display: none; }
       .quick-menu {
         position: static;
         transform: none;
         width: 100%;
-        max-width: 420px;
-        margin-top: 12px;
+        max-width: 440px;
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
       }
-      .quick-menu-title {
-        text-align: left;
-      }
-      .quick-btn {
-        padding: 8px 12px;
-        font-size: 0.8rem;
-      }
-      .core-wrapper {
-        width: 150px;
-        height: 150px;
-        margin-bottom: 8px;
-      }
-      .ring-outer { width: 144px; height: 144px; }
-      .ring-mid { width: 112px; height: 112px; }
-      .ring-inner { width: 80px; height: 80px; }
-      .core-center { width: 46px; height: 46px; }
-      .ai-response-box {
-        max-height: 110px;
-        font-size: 0.88rem;
-      }
+      .quick-menu-title { grid-column: span 2; text-align: left; }
+      .quick-btn { padding: 7px 10px; font-size: 0.78rem; }
+      .core-wrapper { width: 155px; height: 155px; margin-bottom: 6px; }
+      .ring-outer { width: 132px; height: 132px; }
+      .ring-mid { width: 102px; height: 102px; }
+      .ring-inner { width: 74px; height: 74px; }
+      .core-center { width: 44px; height: 44px; }
+      .ai-response-box { max-height: 115px; font-size: 0.86rem; }
     }
   </style>
 </head>
@@ -507,23 +496,45 @@
   <header>
     <div>
       <div class="brand">J.A.R.V.I.S.</div>
-      <div class="sub-tag" id="persona-badge">MODE: JARVIS BUTLER</div>
+      <div class="sub-tag" id="persona-badge">OS v2.0 | STANDBY</div>
     </div>
+
+    <!-- 타이머 HUD -->
+    <div class="timer-hud" id="timer-hud">
+      <span>⏱ TIMER</span>
+      <strong id="timer-display">00:00</strong>
+      <button onclick="cancelTimer()">취소</button>
+    </div>
+
     <div class="clock-box">
       <div id="clock-time">00:00:00</div>
       <div id="clock-date">2026/00/00</div>
     </div>
   </header>
 
-  <!-- 메인 중앙 화면 -->
+  <!-- 메인 중앙 HUD -->
   <main>
-    <!-- 좌측 실시간 시스템 로그 -->
-    <div class="activity-log" id="activity-log">
-      <div class="activity-log-title">ACTIVITY LOG</div>
+    <!-- 좌측 로그 및 장기 기억 패널 -->
+    <div class="left-hud">
+      <div class="hud-card">
+        <div class="hud-card-title"><span>ACTIVITY LOG</span><span>LIVE</span></div>
+        <div class="activity-log-list" id="activity-log"></div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-card-title">
+          <span>LONG-TERM MEMORY</span>
+          <span id="memory-count">0건</span>
+        </div>
+        <div class="memory-list" id="memory-list">
+          <div style="color:var(--text-muted); font-size:0.72rem;">"~기억해 둬"라고 말하면 저장됩니다.</div>
+        </div>
+      </div>
     </div>
 
-    <!-- 아크 리액터 코어 (클릭 시 음성 인식 토글) -->
+    <!-- 아크 리액터 코어 + 실시간 파형 비주얼라이저 -->
     <div class="core-wrapper" id="core-wrapper" title="클릭하여 음성 인식 시작/중지">
+      <canvas id="visualizer-canvas" width="230" height="230"></canvas>
       <div class="ring ring-outer"></div>
       <div class="ring ring-mid"></div>
       <div class="ring ring-inner"></div>
@@ -536,7 +547,7 @@
 
     <!-- 우측 세로 퀵 명령 선택창 -->
     <aside class="quick-menu" aria-label="빠른 명령 선택">
-      <div class="quick-menu-title">QUICK COMMANDS</div>
+      <div class="quick-menu-title">QUICK PROTOCOLS</div>
       <button class="quick-btn" onclick="handleQuickCommand(1)">
         <span class="num">1.</span> 텍스트 명령
       </button>
@@ -549,6 +560,15 @@
       <button class="quick-btn" onclick="handleQuickCommand(4)">
         <span class="num">4.</span> 노래 추천해줘
       </button>
+      <button class="quick-btn" onclick="handleQuickCommand(5)">
+        <span class="num">5.</span> 모닝 올인원 브리핑
+      </button>
+      <button class="quick-btn" onclick="handleQuickCommand(6)">
+        <span class="num">6.</span> 오늘 시간표 & 준비물
+      </button>
+      <button class="quick-btn" onclick="handleQuickCommand(7)">
+        <span class="num">7.</span> 스무고개 / 퀴즈 게임
+      </button>
     </aside>
   </main>
 
@@ -558,19 +578,20 @@
       type="text"
       id="cmd-input"
       class="cmd-input"
-      placeholder="텍스트로도 명령할 수 있습니다 (Enter로 전송)"
+      placeholder="명령 입력 (예: 자비스, 내일 급식 / 10분 타이머 / 스무고개)"
       autocomplete="off"
     />
-    <button class="hud-btn" id="mic-btn" onclick="toggleMic()">🎤 마이크</button>
+    <button class="hud-btn" id="mic-btn" onclick="toggleMic()">🎤 말하기</button>
+    <button class="hud-btn" id="wake-btn" onclick="toggleWakeMode()">👂 호출어 대기</button>
     <button class="hud-btn" onclick="openSettings()">⚙️ 설정</button>
     <button class="hud-btn danger" onclick="stopSpeaking()">중단</button>
     <button class="hud-btn danger" onclick="resetSystem()">리셋</button>
   </div>
 
-  <!-- 최하단 상태 표시줄 -->
+  <!-- 최하단 상태바 -->
   <footer>
-    <div>LINK: <span class="status-online">ONLINE</span> | TARGET: 온빛초 / 기상청</div>
-    <div id="mic-status">MIC: OFF</div>
+    <div>LINK: <span class="status-online">ONLINE</span> | DB: PERSISTENT v2.0</div>
+    <div id="mic-status">MIC: OFF | WAKE: OFF</div>
     <div id="uptime-display">UPTIME 00:00:00</div>
   </footer>
 
@@ -578,7 +599,7 @@
   <div class="modal-backdrop hidden" id="onboarding-modal">
     <div class="modal-card">
       <h2>SYSTEM INITIALIZATION</h2>
-      <p>어서 오세요, 주인님. 성함을 알려주세요.<br>등록하신 호칭은 이후 접속 및 모든 응답에 사용됩니다.</p>
+      <p>어서 오세요, 주인님. 성함을 알려주세요.<br>등록하신 호칭은 업데이트 후에도 영구 저장됩니다.</p>
       <div class="form-group">
         <label for="onboarding-name">성함 또는 별명</label>
         <input type="text" id="onboarding-name" placeholder="예: 토니, 주인님, 지훈" />
@@ -589,14 +610,16 @@
     </div>
   </div>
 
-  <!-- 환경설정 (성격/말투/API 키) 모달 -->
+  <!-- 환경설정 & 시간표 & 영구 백업 모달 -->
   <div class="modal-backdrop hidden" id="settings-modal">
     <div class="modal-card">
-      <h2>J.A.R.V.I.S. SYSTEM SETTINGS</h2>
+      <h2>J.A.R.V.I.S. OS v2.0 SETTINGS</h2>
+
       <div class="form-group">
         <label for="setting-username">사용자 이름 / 별명</label>
         <input type="text" id="setting-username" />
       </div>
+
       <div class="form-group">
         <label for="setting-persona-preset">말투 및 성격 프리셋</label>
         <select id="setting-persona-preset" onchange="applyPersonaPreset()">
@@ -606,36 +629,70 @@
           <option value="custom">직접 입력 (커스텀 성격)</option>
         </select>
       </div>
+
       <div class="form-group">
         <label for="setting-persona-prompt">성격·말투 상세 지침</label>
-        <textarea id="setting-persona-prompt"></textarea>
+        <textarea id="setting-persona-prompt" rows="2"></textarea>
       </div>
+
       <div class="form-group">
-        <label for="setting-gemini-key">Gemini API Key (제미나이 두뇌 연동)</label>
-        <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (미입력 시 기본 내장 응답 동작)" />
+        <label for="setting-voice-type">목소리 톤 / AI 성우 선택</label>
+        <select id="setting-voice-type">
+          <option value="onyx">자비스 중저음 남성 (자연스러운 성우 톤)</option>
+          <option value="echo">차분한 청년 남성</option>
+          <option value="nova">부드러운 여성 비서</option>
+          <option value="shimmer">밝고 다정한 여성</option>
+        </select>
       </div>
+
       <div class="form-group">
-        <label for="setting-kma-key">기상청 공공데이터 API 인증키 (선택)</label>
-        <input type="password" id="setting-kma-key" placeholder="미입력 시 기상청 실시간 연동 좌표 폴백 사용" />
+        <label>요일별 시간표 및 준비물 설정 (온빛초)</label>
+        <div class="timetable-grid">
+          <span>월요일</span><input type="text" id="tt-1" placeholder="예: 국어, 수학, 사회, 영어, 체육(운동화)" />
+          <span>화요일</span><input type="text" id="tt-2" placeholder="예: 수학, 과학, 국어, 음악, 미술" />
+          <span>수요일</span><input type="text" id="tt-3" placeholder="예: 영어, 국어, 도덕, 실과, 창체" />
+          <span>목요일</span><input type="text" id="tt-4" placeholder="예: 과학, 사회, 수학, 체육, 영어" />
+          <span>금요일</span><input type="text" id="tt-5" placeholder="예: 국어, 수학, 사회, 실과, 자율" />
+        </div>
       </div>
+
+      <div class="form-group">
+        <label for="setting-gemini-key">1) Gemini API Key (제미나이 두뇌 출입증)</label>
+        <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (aistudio.google.com 발급)" />
+      </div>
+
+      <div class="form-group">
+        <label for="setting-openai-key">2) OpenAI API Key (초자연 AI 성우 목소리 - 선택)</label>
+        <input type="password" id="setting-openai-key" placeholder="sk-... (미입력 시 기기 내 최고 자연 음성 사용)" />
+      </div>
+
+      <div class="form-group">
+        <label for="setting-kma-key">3) 기상청 공공데이터 API 인증키 (선택)</label>
+        <input type="password" id="setting-kma-key" placeholder="미입력 시 기상청 격자 실시간 좌표 자동 동기화" />
+      </div>
+
+      <div class="form-group">
+        <label>업데이트 안전 데이터 백업 / 복원</label>
+        <div style="display:flex; gap:6px;">
+          <button class="hud-btn" type="button" onclick="exportBackupData()">📋 설정 백업 복사</button>
+          <button class="hud-btn" type="button" onclick="importBackupData()">📥 백업 붙여넣기 복원</button>
+        </div>
+        <small>코드를 새 버전으로 업데이트해도 자동 유지되며, 다른 기기로 옮길 때도 사용 가능합니다.</small>
+      </div>
+
       <div class="modal-actions">
-        <button class="hud-btn" onclick="closeSettings()">닫기</button>
-        <button class="hud-btn active" onclick="saveSettings()">저장</button>
+        <button class="hud-btn" type="button" onclick="testVoice()">🔊 목소리 테스트</button>
+        <button class="hud-btn" type="button" onclick="closeSettings()">닫기</button>
+        <button class="hud-btn active" type="button" onclick="saveSettings()">저장</button>
       </div>
     </div>
   </div>
 
   <script>
     /* =========================================================
-       1. 상태 및 설정 데이터 관리
+       1. 영구 저장소 (업데이트해도 유지되는 단일 마스터 DB)
     ========================================================= */
-    const STORAGE_KEYS = {
-      USER_NAME: 'jarvis_user_name',
-      PERSONA_PRESET: 'jarvis_persona_preset',
-      PERSONA_PROMPT: 'jarvis_persona_prompt',
-      GEMINI_KEY: 'jarvis_gemini_key',
-      KMA_KEY: 'jarvis_kma_key'
-    };
+    const MASTER_STORAGE_KEY = 'jarvis_os_core_v1';
 
     const PERSONA_PRESETS = {
       jarvis: '당신은 아이언맨의 인공지능 비서 J.A.R.V.I.S.입니다. 사용자에게 정중하고 품격 있는 존댓말을 사용하며, 침착하고 유능하게 핵심 정보를 브리핑하세요.',
@@ -643,19 +700,171 @@
       tactical: '당신은 전술 분석 AI입니다. 감정 표현을 최소화하고 불필요한 서론 없이 핵심 결론과 수치 위주로 간결하게 보고하세요.'
     };
 
-    let state = {
-      userName: localStorage.getItem(STORAGE_KEYS.USER_NAME) || '',
-      personaPreset: localStorage.getItem(STORAGE_KEYS.PERSONA_PRESET) || 'jarvis',
-      personaPrompt: localStorage.getItem(STORAGE_KEYS.PERSONA_PROMPT) || PERSONA_PRESETS.jarvis,
-      geminiKey: localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '',
-      kmaKey: localStorage.getItem(STORAGE_KEYS.KMA_KEY) || '',
+    const DEFAULT_DB = {
+      schemaVersion: 2,
+      userName: '',
+      personaPreset: 'jarvis',
+      personaPrompt: PERSONA_PRESETS.jarvis,
+      voiceType: 'onyx',
+      theme: 'default',
+      geminiKey: '',
+      openaiKey: '',
+      kmaKey: '',
+      memories: [],
+      timetable: {
+        1: '국어, 수학, 사회, 영어, 체육 (실내화 및 체육복 확인)',
+        2: '수학, 과학, 국어, 음악, 미술',
+        3: '영어, 국어, 도덕, 실과, 창체',
+        4: '과학, 사회, 수학, 체육, 영어',
+        5: '국어, 수학, 사회, 실과, 자율'
+      },
+      quizScore: 0
+    };
+
+    function loadPersistentDB() {
+      try {
+        const raw = localStorage.getItem(MASTER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_DB,
+            ...parsed,
+            timetable: { ...DEFAULT_DB.timetable, ...(parsed.timetable || {}) },
+            memories: Array.isArray(parsed.memories) ? parsed.memories : []
+          };
+        }
+        // v1 구버전 키가 남아있다면 자동 마이그레이션
+        const legacyName = localStorage.getItem('jarvis_user_name');
+        if (legacyName) {
+          const migrated = {
+            ...DEFAULT_DB,
+            userName: legacyName,
+            personaPreset: localStorage.getItem('jarvis_persona_preset') || 'jarvis',
+            personaPrompt: localStorage.getItem('jarvis_persona_prompt') || PERSONA_PRESETS.jarvis,
+            voiceType: localStorage.getItem('jarvis_voice_type') || 'onyx',
+            geminiKey: localStorage.getItem('jarvis_gemini_key') || '',
+            openaiKey: localStorage.getItem('jarvis_openai_key') || '',
+            kmaKey: localStorage.getItem('jarvis_kma_key') || ''
+          };
+          savePersistentDB(migrated);
+          return migrated;
+        }
+      } catch (e) {
+        console.error('DB 로드 오류:', e);
+      }
+      return { ...DEFAULT_DB };
+    }
+
+    function savePersistentDB(dbObj) {
+      localStorage.setItem(MASTER_STORAGE_KEY, JSON.stringify(dbObj));
+    }
+
+    let db = loadPersistentDB();
+
+    let runtime = {
       isListening: false,
+      wakeWordMode: false,
+      awaitingWakeCommand: false,
+      isSpeaking: false,
       startTime: Date.now(),
-      chatHistory: []
+      chatHistory: [],
+      currentAudio: null,
+      timerInterval: null,
+      timerEndTime: 0,
+      gameMode: null // 'twenty' | 'quiz' | null
     };
 
     /* =========================================================
-       2. 시계, 업타임, 로그 유틸리티
+       2. 온빛초등학교 확정 급식 DB (사진 데이터 기반)
+    ========================================================= */
+    const ONBIT_MEAL_DB = {
+      '12-14': { kcal: '691.2 Kcal', menu: ['카로틴강화밥', '숙주나물무침', '구이김', '치즈불닭(추가소스자율배식)', '배추김치(자율)', '현미가지부각', '누룽지'] },
+      '12-15': { kcal: '563.4 Kcal', menu: ['현미찹쌀밥', '시금치된장국', '동파육', '청경채생채', '느타리애호박볶음', '보쌈김치(자율)', '토망고(스테비아방울토마토)'] },
+      '12-16': { kcal: '778.5 Kcal', menu: ['계란볶음밥', '찹쌀밥/김(선택식)', '순한마라탕', '오이지무침', '꿔바로우&유자소스', '배추김치(자율)', '레드향'] },
+      '12-17': { kcal: '503.6 Kcal', menu: ['차수수밥', '닭곰탕', '곤약어묵조림', '참나물고추장무침', '동태전', '배추김치(자율)', '딸기'] },
+      '12-18': { kcal: '589.3 Kcal', menu: ['밤밥', '콩나물국', '달래김무침', '제육고추장불고기', '감자채볶음', '배추김치(자율)', '샤인머스킷'] },
+      '12-21': { kcal: '595.4 Kcal', menu: ['수수보리밥', '돼지등뼈감자탕', '소고기모듬장조림', '도토리묵무침', '김치전', '깍두기(자율)', '바나나'] },
+      '12-22': { kcal: '640.6 Kcal', menu: ['옥수수쌀밥', '한입동지단팥죽', '돼지고기김치찌개', '톳두부무침', '닭카레볶음', '동치미', '딸기'] },
+      '12-23': { kcal: '634.1 Kcal', menu: ['가바쌀밥', '얼큰어묵국', '상추샐러드', '미역줄기볶음', '돼지고기맥적구이', '배추김치(자율)', '오렌지'] },
+      '12-24': { kcal: '736.1 Kcal', menu: ['찹쌀밥/김', '볼로네즈스파게티', '우리밀눈꽃트리케익', '갈릭크림시카고피자', '케이준치킨샐러드', '모듬야채피클', '레몬에이드'] },
+      '12-28': { kcal: '681.2 Kcal', menu: ['흑미기장밥', '부대찌개', '알감자조림', '시금치무침', '자반고등어구이', '깍두기(자율)', '배'] },
+      '12-29': { kcal: '607.8 Kcal', menu: ['율무밥', '근대된장국', '훈제오리&허니머스타드소스', '무쌈(자율)', '부추양배추무침', '배추김치(자율)', '체리'] },
+      '12-30': { kcal: '758.9 Kcal', menu: ['카레김치볶음밥', '찹쌀밥/김', '팽이버섯미소된장국', '탕평채무침', '회오리감자', '로제떡볶이', '백김치(자율)'] },
+      '12-31': { kcal: '611.1 Kcal', menu: ['귀리밥', '세발나물무침', '고구마줄기들깨볶음', '돼지순대국(다진양념, 부추 자율배식)', '데리야끼닭구이', '깍두기(자율)', '골드파인애플'] }
+    };
+
+    /* =========================================================
+       3. 실시간 오디오 파형 비주얼라이저 (Canvas HUD)
+    ========================================================= */
+    const canvas = document.getElementById('visualizer-canvas');
+    const ctx = canvas.getContext('2d');
+    let audioCtx = null;
+    let analyser = null;
+    let dataArray = null;
+    let phase = 0;
+
+    async function initMicVisualizer() {
+      if (analyser) return;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(stream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        source.connect(analyser);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+      } catch (e) {
+        // 마이크 권한 거부 시 시뮬레이션 파형으로 자동 대체
+      }
+    }
+
+    function renderVisualizer() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const baseRadius = 96;
+      const bars = 64;
+
+      const primaryColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#00f0ff';
+      const accentColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#52ffa8';
+
+      if (analyser && runtime.isListening) {
+        analyser.getByteFrequencyData(dataArray);
+      }
+
+      phase += 0.06;
+
+      for (let i = 0; i < bars; i++) {
+        const angle = (i / bars) * Math.PI * 2;
+        let amp = 2;
+
+        if (runtime.isListening && dataArray) {
+          amp = (dataArray[i % dataArray.length] / 255) * 24 + 2;
+        } else if (runtime.isSpeaking) {
+          amp = Math.abs(Math.sin(phase * 2.5 + i * 0.45)) * 18 + Math.random() * 6;
+        } else {
+          amp = Math.sin(phase + i * 0.3) * 2.5 + 3.5;
+        }
+
+        const x1 = cx + Math.cos(angle) * baseRadius;
+        const y1 = cy + Math.sin(angle) * baseRadius;
+        const x2 = cx + Math.cos(angle) * (baseRadius + amp);
+        const y2 = cy + Math.sin(angle) * (baseRadius + amp);
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = runtime.isListening ? accentColor : primaryColor;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(renderVisualizer);
+    }
+    requestAnimationFrame(renderVisualizer);
+
+    /* =========================================================
+       4. 시계, 업타임, 로그, 장기 기억 UI
     ========================================================= */
     function updateClock() {
       const now = new Date();
@@ -666,23 +875,54 @@
       document.getElementById('clock-date').textContent =
         `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())}(${days[now.getDay()]})`;
 
-      const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
-      const h = pad(Math.floor(elapsed / 3600));
-      const m = pad(Math.floor((elapsed % 3600) / 60));
-      const s = pad(elapsed % 60);
-      document.getElementById('uptime-display').textContent = `UPTIME ${h}:${m}:${s}`;
+      const elapsed = Math.floor((Date.now() - runtime.startTime) / 1000);
+      document.getElementById('uptime-display').textContent =
+        `UPTIME ${pad(Math.floor(elapsed / 3600))}:${pad(Math.floor((elapsed % 3600) / 60))}:${pad(elapsed % 60)}`;
     }
     setInterval(updateClock, 1000);
     updateClock();
 
     function addLog(message, type = 'info') {
       const logBox = document.getElementById('activity-log');
-      const now = new Date();
-      const timeStr = now.toTimeString().split(' ')[0];
+      const timeStr = new Date().toTimeString().split(' ')[0];
       const div = document.createElement('div');
       div.className = `log-entry ${type}`;
       div.textContent = `${timeStr} ${message}`;
-      logBox.insertBefore(div, logBox.children[1] || null);
+      logBox.insertBefore(div, logBox.firstChild);
+      if (logBox.children.length > 35) logBox.removeChild(logBox.lastChild);
+    }
+
+    function renderMemories() {
+      const list = document.getElementById('memory-list');
+      document.getElementById('memory-count').textContent = `${db.memories.length}건`;
+      if (db.memories.length === 0) {
+        list.innerHTML = '<div style="color:var(--text-muted); font-size:0.72rem;">"~기억해 둬"라고 말하면 저장됩니다.</div>';
+        return;
+      }
+      list.innerHTML = db.memories.map((m, idx) => `
+        <div class="memory-item">
+          <span title="${m.text}">• ${m.text}</span>
+          <span class="memory-del" onclick="deleteMemory(${idx})">✕</span>
+        </div>
+      `).join('');
+    }
+
+    function addMemory(text) {
+      const clean = text.replace(/기억해\s*(둬|줘|해|하라)?/g, '').trim();
+      if (!clean) return false;
+      db.memories.unshift({ text: clean, createdAt: new Date().toLocaleDateString('ko-KR') });
+      if (db.memories.length > 20) db.memories.pop();
+      savePersistentDB(db);
+      renderMemories();
+      addLog(`장기 기억 저장: ${clean}`, 'ok');
+      return clean;
+    }
+
+    function deleteMemory(idx) {
+      db.memories.splice(idx, 1);
+      savePersistentDB(db);
+      renderMemories();
+      addLog('기억 항목 삭제됨', 'warn');
     }
 
     function setCoreState(mode, labelText) {
@@ -691,34 +931,151 @@
       document.getElementById('status-label').textContent = labelText || 'STANDBY';
     }
 
-    /* =========================================================
-       3. 음성 합성 (TTS) & 음성 인식 (STT)
-    ========================================================= */
-    function speak(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
+    function applyTheme(themeName) {
+      document.body.classList.remove('theme-combat', 'theme-stealth');
+      if (themeName === 'combat') document.body.classList.add('theme-combat');
+      if (themeName === 'stealth') document.body.classList.add('theme-stealth');
+      db.theme = themeName;
+      savePersistentDB(db);
+      updateBadge();
+    }
 
-      const cleanText = text.replace(/[*#`]/g, '');
+    function updateBadge() {
+      const nameTag = db.userName ? db.userName.toUpperCase() : 'GUEST';
+      const themeTag = db.theme === 'combat' ? 'COMBAT' : db.theme === 'stealth' ? 'STEALTH' : db.personaPreset.toUpperCase();
+      document.getElementById('persona-badge').textContent = `USER: ${nameTag} | PROTOCOL: ${themeTag}`;
+    }
+
+    /* =========================================================
+       5. 음성 합성 (OpenAI 성우 TTS + 브라우저 자연음성)
+    ========================================================= */
+    let cachedVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices();
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickBestKoreanVoice(preferMale) {
+      const koVoices = cachedVoices.filter(v => v.lang.toLowerCase().includes('ko'));
+      if (koVoices.length === 0) return null;
+      const priority = preferMale
+        ? ['InJoon', 'Hyunsu', 'BongJin', 'Google 한국의', 'Yuna', 'Sora', 'Natural', 'Online', 'Samsung']
+        : ['SunHi', 'Yuna', 'Sora', 'Google 한국의', 'Natural', 'Online', 'Samsung'];
+      for (const kw of priority) {
+        const found = koVoices.find(v => v.name.includes(kw));
+        if (found) return found;
+      }
+      return koVoices.find(v => !v.name.includes('Heami')) || koVoices[0];
+    }
+
+    async function speak(text, onFinishedCallback = null) {
+      stopSpeaking(true);
+      const cleanText = text
+        .replace(/[*#`\[\]•]/g, '')
+        .replace(/https?:\/\/\S+/g, '해당 링크')
+        .replace(/\n+/g, '. ')
+        .trim();
+
+      if (!cleanText) {
+        if (onFinishedCallback) onFinishedCallback();
+        return;
+      }
+
+      runtime.isSpeaking = true;
+
+      if (db.openaiKey) {
+        try {
+          setCoreState('speaking', 'VOICE SYNTH');
+          const res = await fetch('https://api.openai.com/v1/audio/speech', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${db.openaiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              model: 'tts-1',
+              voice: db.voiceType || 'onyx',
+              input: cleanText,
+              speed: 1.03
+            })
+          });
+
+          if (res.ok) {
+            const blob = await res.blob();
+            const audioUrl = URL.createObjectURL(blob);
+            const audio = new Audio(audioUrl);
+            runtime.currentAudio = audio;
+            audio.onended = () => {
+              URL.revokeObjectURL(audioUrl);
+              runtime.isSpeaking = false;
+              setCoreState(runtime.isListening ? 'listening' : '', runtime.isListening ? 'LISTENING' : 'STANDBY');
+              if (onFinishedCallback) onFinishedCallback();
+            };
+            await audio.play();
+            return;
+          }
+        } catch (e) {
+          addLog('HD 음성 서버 지연 - 내장 자연음성 전환', 'warn');
+        }
+      }
+
+      if (!('speechSynthesis' in window)) {
+        runtime.isSpeaking = false;
+        if (onFinishedCallback) onFinishedCallback();
+        return;
+      }
+      if (cachedVoices.length === 0) loadVoices();
+
+      const preferMale = (db.voiceType === 'onyx' || db.voiceType === 'echo');
+      const bestVoice = pickBestKoreanVoice(preferMale);
       const utterance = new SpeechSynthesisUtterance(cleanText);
       utterance.lang = 'ko-KR';
-      utterance.rate = 1.02;
-      utterance.pitch = state.personaPreset === 'jarvis' ? 0.92 : 1.05;
+      if (bestVoice) utterance.voice = bestVoice;
+      utterance.rate = 1.04;
+      utterance.pitch = preferMale ? 0.96 : 1.03;
 
       utterance.onstart = () => setCoreState('speaking', 'SPEAKING');
-      utterance.onend = () => setCoreState(state.isListening ? 'listening' : '', state.isListening ? 'LISTENING' : 'STANDBY');
-      utterance.onerror = () => setCoreState('', 'STANDBY');
+      utterance.onend = () => {
+        runtime.isSpeaking = false;
+        setCoreState(runtime.isListening ? 'listening' : '', runtime.isListening ? 'LISTENING' : 'STANDBY');
+        if (onFinishedCallback) onFinishedCallback();
+      };
+      utterance.onerror = () => {
+        runtime.isSpeaking = false;
+        setCoreState('', 'STANDBY');
+        if (onFinishedCallback) onFinishedCallback();
+      };
 
       window.speechSynthesis.speak(utterance);
     }
 
-    function stopSpeaking() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+    function stopSpeaking(silent = false) {
+      runtime.isSpeaking = false;
+      if (runtime.currentAudio) {
+        runtime.currentAudio.pause();
+        runtime.currentAudio = null;
       }
-      setCoreState('', 'STANDBY');
-      addLog('음성 출력 중단됨', 'warn');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (!silent) {
+        setCoreState('', 'STANDBY');
+        addLog('음성 출력 중단됨', 'warn');
+      }
     }
 
+    function testVoice() {
+      const tempName = document.getElementById('setting-username').value.trim() || db.userName || '주인';
+      db.voiceType = document.getElementById('setting-voice-type').value;
+      const tempOpenAi = document.getElementById('setting-openai-key').value.trim();
+      if (tempOpenAi) db.openaiKey = tempOpenAi;
+      speak(`어서 오세요, ${tempName} 님. 현재 설정된 음성 톤으로 브리핑을 진행합니다.`);
+    }
+
+    /* =========================================================
+       6. 음성 인식 (STT) + "자비스" 호출어 대기 모드
+    ========================================================= */
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
 
@@ -729,220 +1086,342 @@
       recognition.continuous = false;
 
       recognition.onstart = () => {
-        state.isListening = true;
+        runtime.isListening = true;
         document.getElementById('mic-btn').classList.add('active');
-        document.getElementById('mic-status').textContent = 'MIC: ON';
-        setCoreState('listening', 'LISTENING');
-        addLog('음성 인식 활성화', 'ok');
+        updateFooterStatus();
+        setCoreState('listening', runtime.wakeWordMode && !runtime.awaitingWakeCommand ? 'WAKE STANDBY' : 'LISTENING');
       };
 
       recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        addLog(`음성 입력: "${transcript}"`, 'info');
-        processCommand(transcript);
+        const transcript = event.results[0][0].transcript.trim();
+        addLog(`음성 감지: "${transcript}"`, 'info');
+
+        if (runtime.wakeWordMode && !runtime.awaitingWakeCommand) {
+          // 호출어("자비스") 감지
+          if (transcript.includes('자비스')) {
+            const afterWake = transcript.replace(/.*자비스[야,님]?\s*/, '').trim();
+            if (afterWake.length > 1) {
+              // "자비스 오늘 날씨 어때"처럼 한 번에 말한 경우 즉시 실행
+              processCommand(afterWake);
+            } else {
+              // "자비스"만 부른 경우 대답 후 후속 명령 대기
+              runtime.awaitingWakeCommand = true;
+              const ack = `네, 부르셨습니까 ${db.userName} 님?`;
+              document.getElementById('ai-response').innerText = ack;
+              speak(ack, () => {
+                if (runtime.wakeWordMode) {
+                  try { recognition.start(); } catch (e) {}
+                }
+              });
+            }
+          }
+        } else {
+          runtime.awaitingWakeCommand = false;
+          processCommand(transcript);
+        }
       };
 
       recognition.onerror = (event) => {
-        addLog(`마이크 오류: ${event.error}`, 'warn');
-        stopMicUI();
+        if (event.error !== 'no-speech') addLog(`마이크 상태: ${event.error}`, 'warn');
+        runtime.isListening = false;
       };
 
       recognition.onend = () => {
-        stopMicUI();
+        runtime.isListening = false;
+        document.getElementById('mic-btn').classList.remove('active');
+        updateFooterStatus();
+        if (!runtime.isSpeaking) {
+          setCoreState('', 'STANDBY');
+        }
+        // 호출어 대기 모드가 켜져 있고 AI가 말하는 중이 아니면 자동 재청취
+        if (runtime.wakeWordMode && !runtime.isSpeaking) {
+          setTimeout(() => {
+            if (runtime.wakeWordMode && !runtime.isListening && !runtime.isSpeaking) {
+              try { recognition.start(); } catch (e) {}
+            }
+          }, 350);
+        }
       };
     }
 
-    function stopMicUI() {
-      state.isListening = false;
-      document.getElementById('mic-btn').classList.remove('active');
-      document.getElementById('mic-status').textContent = 'MIC: OFF';
-      if (!window.speechSynthesis.speaking) {
-        setCoreState('', 'STANDBY');
-      }
+    function updateFooterStatus() {
+      document.getElementById('mic-status').textContent =
+        `MIC: ${runtime.isListening ? 'ON' : 'OFF'} | WAKE: ${runtime.wakeWordMode ? 'ON' : 'OFF'}`;
     }
 
-    function toggleMic() {
+    async function toggleMic() {
       if (!recognition) {
         alert('현재 브라우저는 음성 인식을 지원하지 않습니다. 하단 텍스트 입력창을 이용해 주세요.');
         return;
       }
-      if (state.isListening) {
+      await initMicVisualizer();
+      if (runtime.isListening) {
+        runtime.wakeWordMode = false;
+        document.getElementById('wake-btn').classList.remove('active');
         recognition.stop();
       } else {
-        stopSpeaking();
+        stopSpeaking(true);
+        runtime.awaitingWakeCommand = true;
         recognition.start();
       }
+    }
+
+    async function toggleWakeMode() {
+      if (!recognition) {
+        alert('현재 브라우저는 음성 인식을 지원하지 않습니다.');
+        return;
+      }
+      await initMicVisualizer();
+      runtime.wakeWordMode = !runtime.wakeWordMode;
+      runtime.awaitingWakeCommand = false;
+      const btn = document.getElementById('wake-btn');
+      if (runtime.wakeWordMode) {
+        btn.classList.add('active');
+        addLog('"자비스" 호출어 대기 모드 활성화', 'ok');
+        speak(`호출어 대기 모드를 가동합니다. 필요하실 때 자비스라고 불러주십시오, ${db.userName} 님.`, () => {
+          try { recognition.start(); } catch (e) {}
+        });
+      } else {
+        btn.classList.remove('active');
+        recognition.stop();
+        addLog('호출어 대기 모드 해제', 'warn');
+      }
+      updateFooterStatus();
     }
 
     document.getElementById('core-wrapper').addEventListener('click', toggleMic);
 
     /* =========================================================
-       4. 온빛초등학교 실시간 급식 연동 (2번 명령)
-       - 참조 출처: https://geupsik.kr/meals/온빛초등학교?atpt=I10
-       - 세종특별자치시교육청(I10) 온빛초등학교(표준학교코드: 9300178)
+       7. 타이머 & 뽀모도로 HUD
     ========================================================= */
-    async function fetchOnbitMeal() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const ymd = `${yyyy}${mm}${dd}`;
-      const dateDisplay = `${yyyy}년 ${Number(mm)}월 ${Number(dd)}일`;
-      const sourceUrl = 'https://geupsik.kr/meals/%EC%98%A8%EB%B9%9B%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90?atpt=I10';
+    function startTimer(minutes) {
+      cancelTimer(true);
+      const ms = Math.round(minutes * 60 * 1000);
+      runtime.timerEndTime = Date.now() + ms;
+      const hud = document.getElementById('timer-hud');
+      hud.classList.add('active');
 
-      addLog(`온빛초 급식 조회 (${ymd})`, 'info');
-
-      try {
-        // 나이스 교육정보 개방 포털 급식식단정보 엔드포인트 (세종시교육청 I10, 온빛초 9300178)
-        const neisUrl = `https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&ATPT_OFCDC_SC_CODE=I10&SD_SCHUL_CODE=9300178&MLSV_YMD=${ymd}`;
-        const res = await fetch(neisUrl);
-        const data = await res.json();
-
-        if (data.mealServiceDietInfo && data.mealServiceDietInfo[1]?.row?.length > 0) {
-          const rawMenu = data.mealServiceDietInfo[1].row[0].DDISH_NM;
-          const cleanMenu = rawMenu
-            .replace(/<br\s*\/?>/gi, ', ')
-            .replace(/\([0-9.]+\)/g, '')
-            .replace(/\s+/g, ' ')
-            .trim();
-
-          return `${state.userName} 님, ${dateDisplay} 온빛초등학교 중식 메뉴입니다.\n[메뉴] ${cleanMenu}\n(출처: 온빛초등학교 급식정보 / geupsik.kr)`;
-        } else {
-          return `${state.userName} 님, ${dateDisplay}에는 등록된 온빛초등학교 급식 식단이 없습니다. (주말, 공휴일 또는 방학 기간일 수 있습니다.)\n상세 확인: ${sourceUrl}`;
+      function tick() {
+        const remain = runtime.timerEndTime - Date.now();
+        if (remain <= 0) {
+          cancelTimer(true);
+          playBeepSound();
+          const msg = `${db.userName} 님, 설정하신 ${minutes}분 타이머가 완료되었습니다.`;
+          document.getElementById('ai-response').innerText = msg;
+          addLog(`${minutes}분 타이머 종료`, 'ok');
+          speak(msg);
+          return;
         }
-      } catch (err) {
-        addLog('급식 API 직접 호출 제한 - 링크 안내', 'warn');
-        return `${state.userName} 님, ${dateDisplay} 온빛초등학교 실시간 급식 정보는 아래 링크에서 바로 확인하실 수 있습니다.\n${sourceUrl}`;
+        const totalSec = Math.ceil(remain / 1000);
+        const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${m}:${s}`;
+      }
+
+      tick();
+      runtime.timerInterval = setInterval(tick, 500);
+      addLog(`${minutes}분 타이머 시작`, 'ok');
+      return `${db.userName} 님, ${minutes}분 타이머를 작동했습니다. 상단 HUD에서 남은 시간을 확인하실 수 있습니다.`;
+    }
+
+    function cancelTimer(silent = false) {
+      if (runtime.timerInterval) {
+        clearInterval(runtime.timerInterval);
+        runtime.timerInterval = null;
+      }
+      document.getElementById('timer-hud').classList.remove('active');
+      if (!silent) {
+        addLog('타이머 취소됨', 'warn');
+        speak(`타이머를 취소했습니다, ${db.userName} 님.`);
       }
     }
 
+    function playBeepSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
     /* =========================================================
-       5. 기상청 실시간 날씨 동기화 (3번 명령)
-       - 기상청 단기예보/초단기실황 격자(NX, NY) 변환 및 동기화
+       8. 급식 / 날씨 / 시간표 / 올인원 브리핑 로직
     ========================================================= */
+    function resolveTargetDate(queryText) {
+      const target = new Date();
+      if (queryText.includes('내일')) target.setDate(target.getDate() + 1);
+      else if (queryText.includes('모레')) target.setDate(target.getDate() + 2);
+      else {
+        const m = queryText.match(/(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일/);
+        if (m) {
+          if (m[1]) target.setMonth(Number(m[1]) - 1);
+          target.setDate(Number(m[2]));
+        }
+      }
+      return target;
+    }
+
+    async function fetchOnbitMeal(queryText = '', shortFormat = false) {
+      const targetDate = resolveTargetDate(queryText);
+      const mm = String(targetDate.getMonth() + 1).padStart(2, '0');
+      const dd = String(targetDate.getDate()).padStart(2, '0');
+      const key = `${mm}-${dd}`;
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const dateDisplay = `${Number(mm)}월 ${Number(dd)}일(${days[targetDate.getDay()]})`;
+
+      if (ONBIT_MEAL_DB[key]) {
+        const info = ONBIT_MEAL_DB[key];
+        if (shortFormat) return `${info.menu.join(', ')} (${info.kcal})`;
+        return `${db.userName} 님, ${dateDisplay} 온빛초등학교 중식 메뉴입니다. (${info.kcal})\n• ${info.menu.join('\n• ')}`;
+      }
+      if (targetDate.getDay() === 0 || targetDate.getDay() === 6) {
+        return shortFormat ? '주말 급식 없음' : `${db.userName} 님, ${dateDisplay}은 주말이라 급식이 없습니다.`;
+      }
+      return shortFormat ? '식단 정보 없음' : `${db.userName} 님, ${dateDisplay}에 등록된 온빛초등학교 급식 정보가 없습니다.`;
+    }
+
     function dfsXyConv(lat, lon) {
       const RE = 6371.00877, GRID = 5.0, SLAT1 = 30.0, SLAT2 = 60.0, OLON = 126.0, OLAT = 38.0, XO = 43, YO = 136;
-      const DEGRAD = Math.PI / 180.0;
-      const re = RE / GRID;
+      const DEGRAD = Math.PI / 180.0, re = RE / GRID;
       const slat1 = SLAT1 * DEGRAD, slat2 = SLAT2 * DEGRAD, olon = OLON * DEGRAD, olat = OLAT * DEGRAD;
-      let sn = Math.tan(Math.PI * 0.25 + slat2 * 0.5) / Math.tan(Math.PI * 0.25 + slat1 * 0.5);
-      sn = Math.log(Math.cos(slat1) / Math.cos(slat2)) / Math.log(sn);
-      let sf = Math.tan(Math.PI * 0.25 + slat1 * 0.5);
-      sf = Math.pow(sf, sn) * Math.cos(slat1) / sn;
-      let ro = Math.tan(Math.PI * 0.25 + olat * 0.5);
-      ro = re * sf / Math.pow(ro, sn);
-      let ra = Math.tan(Math.PI * 0.25 + lat * DEGRAD * 0.5);
-      ra = re * sf / Math.pow(ra, sn);
+      let sn = Math.log(Math.cos(slat1) / Math.cos(slat2)) / Math.log(Math.tan(Math.PI * 0.25 + slat2 * 0.5) / Math.tan(Math.PI * 0.25 + slat1 * 0.5));
+      let sf = Math.pow(Math.tan(Math.PI * 0.25 + slat1 * 0.5), sn) * Math.cos(slat1) / sn;
+      let ro = re * sf / Math.pow(Math.tan(Math.PI * 0.25 + olat * 0.5), sn);
+      let ra = re * sf / Math.pow(Math.tan(Math.PI * 0.25 + lat * DEGRAD * 0.5), sn);
       let theta = lon * DEGRAD - olon;
       if (theta > Math.PI) theta -= 2.0 * Math.PI;
       if (theta < -Math.PI) theta += 2.0 * Math.PI;
       theta *= sn;
-      return {
-        nx: Math.floor(ra * Math.sin(theta) + XO + 0.5),
-        ny: Math.floor(ro - ra * Math.cos(theta) + YO + 0.5)
-      };
+      return { nx: Math.floor(ra * Math.sin(theta) + XO + 0.5), ny: Math.floor(ro - ra * Math.cos(theta) + YO + 0.5) };
     }
 
     function getCurrentCoords() {
       return new Promise((resolve) => {
-        if (!navigator.geolocation) {
-          // 기본 좌표: 세종특별자치시 (온빛초 인근)
-          resolve({ lat: 36.504, lon: 127.265, label: '세종특별자치시' });
-          return;
-        }
+        if (!navigator.geolocation) return resolve({ lat: 36.504, lon: 127.265, label: '세종특별자치시' });
         navigator.geolocation.getCurrentPosition(
           (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude, label: '현재 위치' }),
           () => resolve({ lat: 36.504, lon: 127.265, label: '세종특별자치시' }),
-          { timeout: 4000 }
+          { timeout: 3500 }
         );
       });
     }
 
-    async function fetchKmaWeather() {
-      addLog('기상청 실시간 기상 데이터 동기화 중...', 'info');
+    async function fetchKmaWeather(shortFormat = false) {
       const coords = await getCurrentCoords();
       const grid = dfsXyConv(coords.lat, coords.lon);
 
-      // 기상청 API 키가 등록된 경우 공식 초단기실황 API 호출
-      if (state.kmaKey) {
+      if (db.kmaKey) {
         try {
           const now = new Date();
-          now.setMinutes(now.getMinutes() - 40); // 정시 발표 지연 보정
+          now.setMinutes(now.getMinutes() - 40);
           const baseDate = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
           const baseTime = `${String(now.getHours()).padStart(2, '0')}00`;
-
-          const url = `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getUltraSrtNcst?serviceKey=${encodeURIComponent(state.kmaKey)}&pageNo=1&numOfRows=10&dataType=JSON&base_date=${baseDate}&base_time=${baseTime}&nx=${grid.nx}&ny=${grid.ny}`;
+          const url = `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getUltraSrtNcst?serviceKey=${encodeURIComponent(db.kmaKey)}&pageNo=1&numOfRows=10&dataType=JSON&base_date=${baseDate}&base_time=${baseTime}&nx=${grid.nx}&ny=${grid.ny}`;
           const res = await fetch(url);
           const data = await res.json();
           const items = data.response?.body?.items?.item || [];
-
           if (items.length > 0) {
             const map = {};
             items.forEach((it) => { map[it.category] = it.obsrValue; });
-            const temp = map.T1H ?? '-';
-            const reh = map.REH ?? '-';
-            const wsd = map.WSD ?? '-';
-            const ptyCode = map.PTY ?? '0';
-            const ptyText = { '0': '강수 없음(맑음/구름)', '1': '비', '2': '비/눈', '3': '눈', '5': '빗방울', '6': '빗방울눈날림', '7': '눈날림' }[ptyCode] || '정상';
-
-            addLog(`기상청 동기화 완료 (NX:${grid.nx}, NY:${grid.ny})`, 'ok');
-            return `${state.userName} 님, 기상청 실시간 동기화 결과(${coords.label}, 격자 ${grid.nx}/${grid.ny})입니다.\n현재 기온은 ${temp}°C, 습도 ${reh}%, 풍속 ${wsd}m/s이며 기상 상태는 '${ptyText}'입니다.`;
+            if (shortFormat) return `기온 ${map.T1H}°C, 습도 ${map.REH}%`;
+            return `${db.userName} 님, ${coords.label} 기상청 실시간 날씨입니다. 현재 기온 ${map.T1H}도, 습도 ${map.REH}퍼센트, 풍속 초속 ${map.WSD}미터입니다.`;
           }
-        } catch (e) {
-          addLog('기상청 공식 키 조회 실패 - 실시간 기상 서버 폴백', 'warn');
-        }
+        } catch (e) {}
       }
 
-      // 기상청 키 미입력 시 동일 좌표 기반 실시간 기상 데이터 동기화
       try {
-        const fallbackUrl = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&timezone=Asia%2FSeoul`;
-        const res = await fetch(fallbackUrl);
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FSeoul`);
         const data = await res.json();
         const cur = data.current;
-        addLog(`기상 좌표 동기화 완료 (NX:${grid.nx}, NY:${grid.ny})`, 'ok');
-        return `${state.userName} 님, ${coords.label}(기상청 격자 X:${grid.nx}, Y:${grid.ny}) 기준 실시간 날씨 브리핑입니다.\n현재 기온 ${cur.temperature_2m}°C, 습도 ${cur.relative_humidity_2m}%, 강수량 ${cur.precipitation}mm, 풍속 ${cur.wind_speed_10m}km/h입니다.`;
-      } catch (err) {
-        return `${state.userName} 님, 기상청 서버와 통신하는 중 네트워크 지연이 발생했습니다. 잠시 후 다시 시도해 주세요.`;
+        if (shortFormat) return `기온 ${cur.temperature_2m}°C, 습도 ${cur.relative_humidity_2m}%`;
+        return `${db.userName} 님, ${coords.label} 실시간 날씨입니다. 현재 기온은 ${cur.temperature_2m}도, 습도는 ${cur.relative_humidity_2m}퍼센트, 풍속은 시속 ${cur.wind_speed_10m}킬로미터입니다.`;
+      } catch (e) {
+        return shortFormat ? '기상 연결 지연' : `${db.userName} 님, 기상 서버 연결이 지연되고 있습니다.`;
       }
     }
 
+    function getTimetableReport(queryText = '', shortFormat = false) {
+      const target = resolveTargetDate(queryText);
+      const dayIdx = target.getDay();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const label = queryText.includes('내일') ? '내일' : '오늘';
+
+      if (dayIdx === 0 || dayIdx === 6) {
+        return shortFormat ? '주말 휴일' : `${db.userName} 님, ${label}(${days[dayIdx]}요일)은 주말이라 정규 수업이 없습니다.`;
+      }
+      const subjects = db.timetable[dayIdx] || '등록된 시간표가 없습니다. 설정에서 입력해 주세요.';
+      if (shortFormat) return subjects;
+      return `${db.userName} 님, ${label}(${days[dayIdx]}요일) 온빛초등학교 시간표 및 준비물 안내입니다.\n• ${subjects}`;
+    }
+
+    async function runMorningBriefing() {
+      addLog('모닝 올인원 브리핑 생성 중...', 'info');
+      const now = new Date();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const weatherShort = await fetchKmaWeather(true);
+      const mealShort = await fetchOnbitMeal('오늘', true);
+      const ttShort = getTimetableReport('오늘', true);
+      const memNote = db.memories.length > 0
+        ? `\n[기억 메모] ${db.memories.map(m => m.text).join(' / ')}`
+        : '';
+
+      return `${db.userName} 님, ${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일 통합 브리핑입니다.\n` +
+        `• 날씨: ${weatherShort}\n` +
+        `• 급식: ${mealShort}\n` +
+        `• 시간표: ${ttShort}${memNote}`;
+    }
+
     /* =========================================================
-       6. Gemini API 두뇌 연동 및 통합 명령 처리
+       9. Gemini AI 두뇌 + 스무고개/퀴즈 게임 연동
     ========================================================= */
-    async function askGemini(promptText) {
-      if (!state.geminiKey) {
-        // API 키가 없을 때도 자연스럽게 시뮬레이션 응답 제공
+    async function askGemini(promptText, extraSystemRule = '') {
+      if (!db.geminiKey) {
         if (promptText.includes('노래')) {
-          return `${state.userName} 님, 오늘 분위기에 어울리는 곡으로 윤하의 '사건의 지평선'과 잔나비의 '주저하는 연인들을 위해'를 추천해 드립니다. (우측 하단 설정에서 Gemini API 키를 등록하시면 제미나이처럼 모든 질문에 실시간으로 대답할 수 있습니다.)`;
+          return `${db.userName} 님, 윤하의 사건의 지평선과 잔나비의 주저하는 연인들을 위해를 추천합니다. 설정에서 Gemini API 키를 넣으시면 모든 질문과 게임이 실시간 AI로 작동합니다.`;
         }
-        return `${state.userName} 님, "${promptText}" 명령을 접수했습니다. 현재 기본 오프라인 모듈로 동작 중이며, [⚙️ 설정]에서 Gemini API 키를 입력하시면 제미나이 수준의 실시간 자유 대화가 활성화됩니다.`;
+        if (runtime.gameMode === 'twenty') {
+          return `${db.userName} 님, 스무고개 게임을 진행하려면 설정(⚙️)에서 무료 Gemini API 키를 먼저 등록해 주세요!`;
+        }
+        return `${db.userName} 님, "${promptText}" 명령을 확인했습니다. 설정(⚙️)에서 Gemini API 키를 등록하시면 제미나이처럼 모든 대화와 퀴즈가 가능합니다.`;
       }
 
-      const systemInstruction = `${state.personaPrompt}\n사용자의 이름(호칭)은 '${state.userName}'입니다. 답변할 때 자연스럽게 호칭을 활용하고, 음성으로 읽기 좋도록 간결하고 명확하게 대답하세요.`;
+      const memoryContext = db.memories.length > 0
+        ? `\n[사용자가 기억해 두라고 저장한 메모]: ${db.memories.map(m => m.text).join(', ')}`
+        : '';
 
-      state.chatHistory.push({ role: 'user', parts: [{ text: promptText }] });
-      if (state.chatHistory.length > 12) state.chatHistory.shift();
+      const systemInstruction = `${db.personaPrompt}\n사용자 이름: '${db.userName}'.${memoryContext}${extraSystemRule}\n특수기호나 마크다운 없이 자연스러운 구어체로 대답하세요.`;
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+      runtime.chatHistory.push({ role: 'user', parts: [{ text: promptText }] });
+      if (runtime.chatHistory.length > 14) runtime.chatHistory.shift();
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(db.geminiKey)}`;
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: state.chatHistory
+          contents: runtime.chatHistory
         })
       });
 
       const data = await res.json();
-      if (data.error) {
-        throw new Error(data.error.message || 'Gemini API 오류');
-      }
+      if (data.error) throw new Error(data.error.message || 'Gemini API 오류');
 
       const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '응답을 생성하지 못했습니다.';
-      state.chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+      runtime.chatHistory.push({ role: 'model', parts: [{ text: reply }] });
       return reply;
     }
 
+    /* =========================================================
+       10. 통합 명령 라우터
+    ========================================================= */
     async function processCommand(rawText) {
       const text = rawText.trim();
       if (!text) return;
@@ -952,16 +1431,76 @@
 
       let reply = '';
       try {
-        if (text.includes('급식')) {
-          reply = await fetchOnbitMeal();
-        } else if (text.includes('날씨')) {
+        // 1) 프로토콜 테마 전환
+        if (text.includes('하우스 파티') || text.includes('전투 모드') || text.includes('레드 알람')) {
+          applyTheme('combat');
+          addLog('전투 프로토콜 가동', 'warn');
+          reply = `경고. 하우스 파티 전투 프로토콜을 가동합니다, ${db.userName} 님. 전 시스템이 전투 대기 태세로 전환되었습니다.`;
+        } else if (text.includes('스텔스') || text.includes('야간 모드')) {
+          applyTheme('stealth');
+          addLog('스텔스 야간 모드 전환', 'info');
+          reply = `스텔스 야간 프로토콜로 전환했습니다, ${db.userName} 님. 시각 피로도를 최소화합니다.`;
+        } else if (text.includes('기본 모드') || text.includes('프로토콜 해제') || text.includes('원래대로')) {
+          applyTheme('default');
+          addLog('기본 시안 모드 복귀', 'ok');
+          reply = `기본 스탠바이 프로토콜로 복귀했습니다, ${db.userName} 님.`;
+        }
+        // 2) 장기 기억 저장 ("~기억해 둬")
+        else if (text.includes('기억해')) {
+          const saved = addMemory(text);
+          reply = saved
+            ? `알겠습니다, ${db.userName} 님. "${saved}" 내용을 장기 기억 코어에 영구 저장했습니다.`
+            : `${db.userName} 님, 무엇을 기억할지 함께 말씀해 주세요.`;
+        }
+        // 3) 타이머 설정 ("10분 타이머", "30초 타이머")
+        else if (text.includes('타이머')) {
+          const minMatch = text.match(/(\d+)\s*분/);
+          const secMatch = text.match(/(\d+)\s*초/);
+          if (minMatch) reply = startTimer(Number(minMatch[1]));
+          else if (secMatch) reply = startTimer(Number(secMatch[1]) / 60);
+          else reply = startTimer(5);
+        }
+        // 4) 모닝 올인원 브리핑
+        else if (text.includes('브리핑')) {
+          reply = await runMorningBriefing();
+        }
+        // 5) 급식
+        else if (text.includes('급식')) {
+          reply = await fetchOnbitMeal(text);
+        }
+        // 6) 날씨
+        else if (text.includes('날씨')) {
           reply = await fetchKmaWeather();
-        } else {
+        }
+        // 7) 시간표 & 준비물
+        else if (text.includes('시간표') || text.includes('준비물')) {
+          reply = getTimetableReport(text);
+        }
+        // 8) 게임 종료 / 시작
+        else if (text.includes('게임 종료') || text.includes('그만할래')) {
+          runtime.gameMode = null;
+          reply = `게임을 종료하고 일반 비서 모드로 복귀합니다, ${db.userName} 님.`;
+        } else if (text.includes('스무고개')) {
+          runtime.gameMode = 'twenty';
+          reply = await askGemini(
+            '스무고개 게임을 시작하자. 너는 속으로 사물, 동물, 음식 중 하나를 정하고 나에게 첫 번째 힌트나 질문을 유도해 줘. 정답은 절대 미리 말하지 마.',
+            '\n현재 사용자와 스무고개 게임을 진행 중입니다. 스무 번의 질문 안에 사용자가 맞히도록 예/아니오로 답하며 재치 있게 진행하세요.'
+          );
+        } else if (text.includes('퀴즈')) {
+          runtime.gameMode = 'quiz';
+          reply = await askGemini(
+            '초등학생~중학생 수준에 맞는 재미있는 상식 또는 영어 단어 퀴즈 1문제를 내줘.',
+            '\n사용자가 답을 말하면 정답 여부를 알려주고 다음 문제를 낼지 물어보세요.'
+          );
+        }
+        // 9) 일반 AI 대화
+        else {
           reply = await askGemini(text);
         }
-        addLog('응답 출력 완료', 'ok');
+
+        addLog('명령 처리 완료', 'ok');
       } catch (err) {
-        reply = `죄송합니다, ${state.userName} 님. 처리 중 오류가 발생했습니다: ${err.message}`;
+        reply = `죄송합니다, ${db.userName} 님. 처리 중 오류가 발생했습니다: ${err.message}`;
         addLog(`오류: ${err.message}`, 'warn');
       }
 
@@ -970,25 +1509,21 @@
     }
 
     /* =========================================================
-       7. 세로 퀵 명령 선택창 & 입력 이벤트
+       11. 우측 퀵 버튼 & 입력창 이벤트
     ========================================================= */
     function handleQuickCommand(num) {
-      stopSpeaking();
+      stopSpeaking(true);
       switch (num) {
         case 1:
-          const input = document.getElementById('cmd-input');
-          input.focus();
-          addLog('텍스트 명령 입력 모드 활성화', 'info');
+          document.getElementById('cmd-input').focus();
+          addLog('텍스트 입력창 활성화', 'info');
           break;
-        case 2:
-          processCommand('오늘 급식 알려줘');
-          break;
-        case 3:
-          processCommand('오늘 날씨 어때');
-          break;
-        case 4:
-          processCommand('지금 듣기 좋은 노래 추천해줘');
-          break;
+        case 2: processCommand('오늘 급식 알려줘'); break;
+        case 3: processCommand('오늘 날씨 어때'); break;
+        case 4: processCommand('지금 듣기 좋은 노래 추천해줘'); break;
+        case 5: processCommand('오늘 올인원 브리핑해 줘'); break;
+        case 6: processCommand('오늘 시간표 알려줘'); break;
+        case 7: processCommand('스무고개 하자'); break;
       }
     }
 
@@ -996,19 +1531,25 @@
       if (e.key === 'Enter') {
         const val = e.target.value;
         e.target.value = '';
-        addLog(`텍스트 명령: "${val}"`, 'info');
+        addLog(`텍스트 입력: "${val}"`, 'info');
         processCommand(val);
       }
     });
 
     /* =========================================================
-       8. 온보딩, 설정, 리셋 제어
+       12. 온보딩, 설정, 영구 백업/복원 제어
     ========================================================= */
     function greetUser() {
-      const greeting = `어서 오세요, ${state.userName} 님. 무엇을 도와드릴까요?`;
+      applyTheme(db.theme || 'default');
+      renderMemories();
+
+      let greeting = `어서 오세요, ${db.userName} 님. 무엇을 도와드릴까요?`;
+      if (db.memories.length > 0) {
+        greeting += `\n참고로 저장된 기억 메모가 ${db.memories.length}건 있습니다. (${db.memories[0].text})`;
+      }
+
       document.getElementById('ai-response').innerText = greeting;
-      document.getElementById('persona-badge').textContent = `USER: ${state.userName.toUpperCase()} | MODE: ${state.personaPreset.toUpperCase()}`;
-      addLog(`사용자 인증 완료: ${state.userName}`, 'ok');
+      addLog(`사용자 인증 완료: ${db.userName}`, 'ok');
       speak(greeting);
     }
 
@@ -1018,8 +1559,8 @@
         alert('성함 또는 별명을 입력해 주세요.');
         return;
       }
-      state.userName = nameInput;
-      localStorage.setItem(STORAGE_KEYS.USER_NAME, state.userName);
+      db.userName = nameInput;
+      savePersistentDB(db);
       document.getElementById('onboarding-modal').classList.add('hidden');
       greetUser();
     }
@@ -1029,11 +1570,16 @@
     });
 
     function openSettings() {
-      document.getElementById('setting-username').value = state.userName;
-      document.getElementById('setting-persona-preset').value = state.personaPreset;
-      document.getElementById('setting-persona-prompt').value = state.personaPrompt;
-      document.getElementById('setting-gemini-key').value = state.geminiKey;
-      document.getElementById('setting-kma-key').value = state.kmaKey;
+      document.getElementById('setting-username').value = db.userName;
+      document.getElementById('setting-persona-preset').value = db.personaPreset;
+      document.getElementById('setting-persona-prompt').value = db.personaPrompt;
+      document.getElementById('setting-voice-type').value = db.voiceType;
+      document.getElementById('setting-gemini-key').value = db.geminiKey;
+      document.getElementById('setting-openai-key').value = db.openaiKey;
+      document.getElementById('setting-kma-key').value = db.kmaKey;
+      for (let d = 1; d <= 5; d++) {
+        document.getElementById(`tt-${d}`).value = db.timetable[d] || '';
+      }
       document.getElementById('settings-modal').classList.remove('hidden');
     }
 
@@ -1050,41 +1596,64 @@
 
     function saveSettings() {
       const newName = document.getElementById('setting-username').value.trim();
-      if (newName) {
-        state.userName = newName;
-        localStorage.setItem(STORAGE_KEYS.USER_NAME, state.userName);
+      if (newName) db.userName = newName;
+
+      db.personaPreset = document.getElementById('setting-persona-preset').value;
+      db.personaPrompt = document.getElementById('setting-persona-prompt').value.trim() || PERSONA_PRESETS.jarvis;
+      db.voiceType = document.getElementById('setting-voice-type').value;
+      db.geminiKey = document.getElementById('setting-gemini-key').value.trim();
+      db.openaiKey = document.getElementById('setting-openai-key').value.trim();
+      db.kmaKey = document.getElementById('setting-kma-key').value.trim();
+
+      for (let d = 1; d <= 5; d++) {
+        db.timetable[d] = document.getElementById(`tt-${d}`).value.trim();
       }
-      state.personaPreset = document.getElementById('setting-persona-preset').value;
-      state.personaPrompt = document.getElementById('setting-persona-prompt').value.trim() || PERSONA_PRESETS.jarvis;
-      state.geminiKey = document.getElementById('setting-gemini-key').value.trim();
-      state.kmaKey = document.getElementById('setting-kma-key').value.trim();
 
-      localStorage.setItem(STORAGE_KEYS.PERSONA_PRESET, state.personaPreset);
-      localStorage.setItem(STORAGE_KEYS.PERSONA_PROMPT, state.personaPrompt);
-      localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, state.geminiKey);
-      localStorage.setItem(STORAGE_KEYS.KMA_KEY, state.kmaKey);
-
-      state.chatHistory = [];
-      document.getElementById('persona-badge').textContent = `USER: ${state.userName.toUpperCase()} | MODE: ${state.personaPreset.toUpperCase()}`;
+      savePersistentDB(db);
+      runtime.chatHistory = [];
+      updateBadge();
       closeSettings();
-      addLog('시스템 설정 업데이트 완료', 'ok');
-      speak(`설정이 업데이트되었습니다, ${state.userName} 님.`);
+      addLog('시스템 설정 영구 저장 완료', 'ok');
+      speak(`설정이 영구 저장되었습니다, ${db.userName} 님.`);
+    }
+
+    function exportBackupData() {
+      const jsonStr = JSON.stringify(db);
+      navigator.clipboard?.writeText(jsonStr).then(() => {
+        alert('현재 모든 설정과 기억 데이터가 클립보드에 복사되었습니다. 메모장 등에 붙여넣어 보관하실 수 있습니다.');
+      }).catch(() => {
+        prompt('아래 백업 코드를 전체 복사해 주세요:', jsonStr);
+      });
+    }
+
+    function importBackupData() {
+      const input = prompt('복원할 백업 JSON 코드를 붙여넣어 주세요:');
+      if (!input) return;
+      try {
+        const parsed = JSON.parse(input);
+        db = { ...DEFAULT_DB, ...parsed };
+        savePersistentDB(db);
+        alert('데이터 복원이 완료되었습니다. 시스템을 재가동합니다.');
+        location.reload();
+      } catch (e) {
+        alert('올바른 백업 코드가 아닙니다.');
+      }
     }
 
     function resetSystem() {
       stopSpeaking();
-      if (confirm('저장된 이름과 설정을 모두 초기화하고 처음 화면으로 돌아갈까요?')) {
-        localStorage.clear();
+      if (confirm('저장된 이름, API 키, 기억 메모를 모두 초기화하고 처음 화면으로 돌아갈까요?')) {
+        localStorage.removeItem(MASTER_STORAGE_KEY);
         location.reload();
       }
     }
 
     /* =========================================================
-       9. 초기 부팅 시퀀스
+       13. 초기 부팅 시퀀스
     ========================================================= */
     window.addEventListener('DOMContentLoaded', () => {
-      addLog('J.A.R.V.I.S. 코어 부팅 완료', 'ok');
-      if (!state.userName) {
+      addLog('J.A.R.V.I.S. OS v2.0 부팅 완료', 'ok');
+      if (!db.userName) {
         const welcomePrompt = '어서 오세요, 주인님. 성함을 알려주세요.';
         document.getElementById('ai-response').innerText = welcomePrompt;
         document.getElementById('onboarding-modal').classList.remove('hidden');
