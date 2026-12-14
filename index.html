@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>J.A.R.V.I.S. OS v5.1 - Instant Crisp HUD</title>
+  <title>J.A.R.V.I.S. OS v6.0 - Smart Context, Math & Live News</title>
   <style>
     :root {
       --bg-color: #03070c;
-      --panel-bg: rgba(8, 22, 36, 0.82);
+      --panel-bg: rgba(8, 22, 36, 0.84);
       --primary: #00f0ff;
       --primary-dim: rgba(0, 240, 255, 0.25);
       --primary-glow: rgba(0, 240, 255, 0.65);
@@ -22,7 +22,7 @@
 
     body.theme-combat {
       --bg-color: #0d0303;
-      --panel-bg: rgba(36, 10, 10, 0.85);
+      --panel-bg: rgba(36, 10, 10, 0.86);
       --primary: #ff3b3b;
       --primary-dim: rgba(255, 59, 59, 0.28);
       --primary-glow: rgba(255, 59, 59, 0.7);
@@ -33,7 +33,7 @@
 
     body.theme-stealth {
       --bg-color: #05040d;
-      --panel-bg: rgba(18, 14, 38, 0.85);
+      --panel-bg: rgba(18, 14, 38, 0.86);
       --primary: #a855f7;
       --primary-dim: rgba(168, 85, 247, 0.28);
       --primary-glow: rgba(168, 85, 247, 0.65);
@@ -43,7 +43,7 @@
     }
 
     body.mode-meal {
-      --panel-bg: rgba(6, 28, 32, 0.85);
+      --panel-bg: rgba(6, 28, 32, 0.86);
       --primary: #22d3ee;
       --accent: #a3e635;
     }
@@ -170,7 +170,7 @@
     }
 
     .hud-card {
-      background: rgba(5, 14, 24, 0.68);
+      background: rgba(5, 14, 24, 0.7);
       border-left: 2px solid var(--primary);
       padding: 7px 10px;
       border-radius: 0 4px 4px 0;
@@ -289,8 +289,8 @@
 
     .core-wrapper {
       position: relative;
-      width: 196px;
-      height: 196px;
+      width: 192px;
+      height: 192px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -314,13 +314,13 @@
       box-shadow: 0 0 14px var(--primary-dim), inset 0 0 14px var(--primary-dim);
     }
 
-    .ring-outer { width: 158px; height: 158px; border-style: dashed; animation: spin-cw 20s linear infinite; }
-    .ring-mid { width: 124px; height: 124px; border: 3px dotted var(--primary); animation: spin-ccw 12s linear infinite; }
-    .ring-inner { width: 90px; height: 90px; border: 2px solid var(--primary); opacity: 0.8; animation: spin-cw 8s linear infinite; }
+    .ring-outer { width: 154px; height: 154px; border-style: dashed; animation: spin-cw 20s linear infinite; }
+    .ring-mid { width: 120px; height: 120px; border: 3px dotted var(--primary); animation: spin-ccw 12s linear infinite; }
+    .ring-inner { width: 88px; height: 88px; border: 2px solid var(--primary); opacity: 0.8; animation: spin-cw 8s linear infinite; }
 
     .core-center {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: radial-gradient(circle, #ffffff 0%, var(--primary) 48%, transparent 92%);
       box-shadow: 0 0 26px var(--primary), 0 0 48px var(--primary-glow);
@@ -362,14 +362,14 @@
     .ai-response-box {
       max-width: 640px;
       width: 100%;
-      max-height: 168px;
+      max-height: 172px;
       overflow-y: auto;
       text-align: center;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.58;
       color: var(--text-main);
       padding: 10px 15px;
-      background: rgba(5, 16, 28, 0.74);
+      background: rgba(5, 16, 28, 0.76);
       border-top: 1px solid var(--primary-dim);
       border-bottom: 1px solid var(--primary-dim);
       border-radius: 6px;
@@ -461,7 +461,7 @@
       color: #16181d;
       border: 3px double #16181d;
       border-radius: 4px;
-      max-width: 680px;
+      max-width: 720px;
       font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', serif;
     }
 
@@ -473,8 +473,11 @@
     }
     .paper-headline { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; }
     .paper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.82rem; line-height: 1.48; }
-    .paper-box { border: 1px solid #222; padding: 9px; background: rgba(255, 255, 255, 0.65); }
+    .paper-box { border: 1px solid #222; padding: 9px; background: rgba(255, 255, 255, 0.72); }
     .paper-box h4 { font-size: 0.84rem; border-bottom: 1px solid #222; padding-bottom: 3px; margin-bottom: 5px; }
+    .news-list { list-style: none; padding: 0; }
+    .news-list li { margin-bottom: 5px; border-bottom: 1px dotted #aaa; padding-bottom: 4px; }
+    .news-list a { color: #0b3d91; text-decoration: none; font-weight: 600; }
 
     .game-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .game-board {
@@ -490,6 +493,25 @@
     }
     .game-prompt { font-size: 0.92rem; line-height: 1.52; margin-bottom: 10px; }
     .game-choices { display: flex; flex-direction: column; gap: 6px; }
+
+    .reaction-pad {
+      height: 110px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.05rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: rgba(255, 77, 77, 0.25);
+      color: #fff;
+    }
+    .reaction-pad.go {
+      background: rgba(82, 255, 168, 0.35);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     .modal-card h2 { font-size: 1.04rem; color: var(--primary); margin-bottom: 8px; }
     .modal-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.48; margin-bottom: 10px; }
@@ -516,12 +538,12 @@
       }
       .quick-menu-title { grid-column: span 2; text-align: left; }
       .quick-btn { padding: 6px 9px; font-size: 0.73rem; }
-      .core-wrapper { width: 132px; height: 132px; margin-bottom: 3px; }
-      .ring-outer { width: 112px; height: 112px; }
-      .ring-mid { width: 88px; height: 88px; }
-      .ring-inner { width: 64px; height: 64px; }
-      .core-center { width: 36px; height: 36px; }
-      .ai-response-box { max-height: 108px; font-size: 0.85rem; }
+      .core-wrapper { width: 130px; height: 130px; margin-bottom: 3px; }
+      .ring-outer { width: 110px; height: 110px; }
+      .ring-mid { width: 86px; height: 86px; }
+      .ring-inner { width: 62px; height: 62px; }
+      .core-center { width: 35px; height: 35px; }
+      .ai-response-box { max-height: 112px; font-size: 0.85rem; }
       .paper-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -534,7 +556,7 @@
       <div class="mode-pills">
         <span class="mode-pill active" id="pill-active-mode">MODE: ACTIVE</span>
         <span class="mode-pill" id="pill-protocol">PROTO: STANDARD</span>
-        <span class="mode-pill active" id="pill-engine">AI: v5.1 CRISP</span>
+        <span class="mode-pill active" id="pill-engine">AI: v6.0 CONTEXT</span>
       </div>
     </div>
 
@@ -553,7 +575,7 @@
   <main>
     <div class="left-hud">
       <div class="hud-card">
-        <div class="hud-card-title"><span>ACTIVITY LOG</span><span>0ms AI</span></div>
+        <div class="hud-card-title"><span>ACTIVITY LOG</span><span>v6.0</span></div>
         <div class="activity-log-list" id="activity-log"></div>
       </div>
 
@@ -569,7 +591,7 @@
     </div>
 
     <div class="core-wrapper" id="core-wrapper" title="클릭하여 음성 인식 시작/중지">
-      <canvas id="visualizer-canvas" width="196" height="196"></canvas>
+      <canvas id="visualizer-canvas" width="192" height="192"></canvas>
       <div class="ring ring-outer"></div>
       <div class="ring ring-mid"></div>
       <div class="ring ring-inner"></div>
@@ -578,7 +600,7 @@
 
     <div class="status-label" id="status-label">READY</div>
     <div class="user-transcript" id="user-transcript"></div>
-    <div class="ai-response-box" id="ai-response">자비스 v5.1 준비 완료. 뭐든 바로 물어보세요!</div>
+    <div class="ai-response-box" id="ai-response">자비스 v6.0 준비 완료. 단어 뜻, 고3 수학, 시간표, 실시간 뉴스까지 바로 물어보세요!</div>
 
     <aside class="quick-menu" aria-label="빠른 명령 및 UI 선택">
       <div class="quick-menu-title">QUICK COMMANDS</div>
@@ -589,7 +611,7 @@
         <span><span class="num">2.</span> 오늘 급식 알려줘</span>
       </button>
       <button class="quick-btn" onclick="handleQuickCommand(3)">
-        <span><span class="num">3.</span> 오늘 날씨 어때</span>
+        <span><span class="num">3.</span> 오늘 시간표</span>
       </button>
       <button class="quick-btn" onclick="handleQuickCommand(4)">
         <span><span class="num">4.</span> 노래 추천해줘</span>
@@ -597,12 +619,12 @@
 
       <div class="quick-menu-title">UI & MODES</div>
       <button class="quick-btn" onclick="openNewspaperUI()">
-        <span><span class="num">N1.</span> 신문 UI</span>
-        <span class="mode-tag">NEWS</span>
+        <span><span class="num">N1.</span> 신문 UI (실시간뉴스)</span>
+        <span class="mode-tag">LIVE</span>
       </button>
       <button class="quick-btn" onclick="openGameUI()">
         <span><span class="num">G1.</span> 게임 UI</span>
-        <span class="mode-tag">105Q+</span>
+        <span class="mode-tag">PLAY</span>
       </button>
       <button class="quick-btn" id="btn-mode-meal" onclick="toggleMealMode()">
         <span><span class="num">M1.</span> 급식모드</span>
@@ -620,7 +642,7 @@
       type="text"
       id="cmd-input"
       class="cmd-input"
-      placeholder="예: brave 뜻 / 훈민정음 찾아줘 / 히히 / 노래 추천"
+      placeholder="예: 사랑 뜻이 뭐야 / 미분 x^3 / sin(30) / 동전 던지기"
       autocomplete="off"
     />
     <button class="hud-btn active" type="button" onclick="sendChatInput()">전송</button>
@@ -632,7 +654,7 @@
   </div>
 
   <footer>
-    <div id="footer-left">LINK: <span class="status-online">INSTANT v5.1</span> | CRISP REPLY</div>
+    <div id="footer-left">LINK: <span class="status-online">CONTEXT v6.0</span> | LIVE NEWS & HS-MATH</div>
     <div id="mic-status">MIC: OFF | WAKE: OFF</div>
     <div id="uptime-display">UPTIME 00:00:00</div>
   </footer>
@@ -660,11 +682,12 @@
   <!-- 게임 UI 모달 -->
   <div class="modal-backdrop hidden" id="game-modal">
     <div class="modal-card">
-      <h2>J.A.R.V.I.S. ARCADE (105+ QUIZ & 20Q)</h2>
+      <h2>J.A.R.V.I.S. ARCADE</h2>
       <div class="game-tabs">
         <button class="hud-btn active" type="button" onclick="switchGameTab('quiz')">퀴즈 (105문항)</button>
-        <button class="hud-btn" type="button" onclick="switchGameTab('twenty')">스무고개 (내 정답 출제)</button>
+        <button class="hud-btn" type="button" onclick="switchGameTab('twenty')">스무고개 (내 정답)</button>
         <button class="hud-btn" type="button" onclick="switchGameTab('number')">숫자 맞추기</button>
+        <button class="hud-btn" type="button" onclick="switchGameTab('reaction')">반응속도</button>
       </div>
       <div class="game-board" id="game-board"></div>
       <div class="modal-actions">
@@ -676,7 +699,7 @@
   <!-- 설정 모달 -->
   <div class="modal-backdrop hidden" id="settings-modal">
     <div class="modal-card">
-      <h2>J.A.R.V.I.S. OS v5.1 SETTINGS</h2>
+      <h2>J.A.R.V.I.S. OS v6.0 SETTINGS</h2>
       <div class="form-group">
         <label for="setting-username">사용자 이름 / 별명</label>
         <input type="text" id="setting-username" />
@@ -704,7 +727,7 @@
         </select>
       </div>
       <div class="form-group">
-        <label>요일별 시간표 및 준비물 설정 (온빛초)</label>
+        <label>요일별 시간표 설정</label>
         <div class="timetable-grid">
           <span>월요일</span><input type="text" id="tt-1" />
           <span>화요일</span><input type="text" id="tt-2" />
@@ -715,10 +738,10 @@
       </div>
       <div class="form-group">
         <label for="setting-gemini-key">선택: Gemini API Key</label>
-        <input type="password" id="setting-gemini-key" placeholder="없어도 내장 AI가 즉시 답합니다" />
+        <input type="password" id="setting-gemini-key" placeholder="없어도 자체 지식·백과 엔진이 즉시 대답합니다" />
       </div>
       <div class="form-group">
-        <label for="setting-openai-key">선택: OpenAI API Key</label>
+        <label for="setting-openai-key">선택: OpenAI API Key (고품질 성우 음성)</label>
         <input type="password" id="setting-openai-key" placeholder="sk-..." />
       </div>
       <div class="form-group">
@@ -749,8 +772,16 @@
       tactical: '핵심만 깔끔하게 보고하는 말투'
     };
 
+    const CONFIRMED_TIMETABLE = {
+      1: '영어, 수학, 국어, 과학, 과학, 음악',
+      2: '국어, 국어, 영어, 사회, 사회, 수학',
+      3: '국어, 체육, 도덕, 영어, 수학',
+      4: '국어, 실과, 실과, 사회, 수학, 창체',
+      5: '수학, 미술, 미술, 사회, 사회, 창체'
+    };
+
     const DEFAULT_DB = {
-      schemaVersion: 5.1,
+      schemaVersion: 6,
       userName: '',
       personaPreset: 'jarvis',
       personaPrompt: PERSONA_PRESETS.jarvis,
@@ -763,13 +794,7 @@
       kmaKey: '',
       gameScore: 0,
       memories: [],
-      timetable: {
-        1: '국어, 수학, 사회, 영어, 체육 (실내화·체육복)',
-        2: '수학, 과학, 국어, 음악, 미술',
-        3: '영어, 국어, 도덕, 실과, 창체',
-        4: '과학, 사회, 수학, 체육, 영어',
-        5: '국어, 수학, 사회, 실과, 자율'
-      }
+      timetable: { ...CONFIRMED_TIMETABLE }
     };
 
     function loadPersistentDB() {
@@ -777,12 +802,20 @@
         const raw = localStorage.getItem(MASTER_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return {
+          const merged = {
             ...DEFAULT_DB,
             ...parsed,
-            timetable: { ...DEFAULT_DB.timetable, ...(parsed.timetable || {}) },
             memories: Array.isArray(parsed.memories) ? parsed.memories : []
           };
+          // v6 이전 스키마면 요청하신 확정 시간표로 자동 동기화
+          if (!parsed.schemaVersion || parsed.schemaVersion < 6) {
+            merged.timetable = { ...CONFIRMED_TIMETABLE };
+            merged.schemaVersion = 6;
+            localStorage.setItem(MASTER_STORAGE_KEY, JSON.stringify(merged));
+          } else {
+            merged.timetable = { ...CONFIRMED_TIMETABLE, ...(parsed.timetable || {}) };
+          }
+          return merged;
         }
       } catch (e) {}
       return { ...DEFAULT_DB };
@@ -843,30 +876,43 @@
       else if (queryText.includes('잔잔') || queryText.includes('밤') || queryText.includes('감성') || queryText.includes('슬프')) pool = SONG_DB.calm;
       else if (queryText.includes('공부') || queryText.includes('집중')) pool = SONG_DB.focus;
       const picks = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
-      return `${picks.join(', ')} 추천해요.`;
+      return `${picks.join(', ')} 추천합니다.`;
     }
 
-    const KOREAN_HISTORY_DICT = {
-      '고조선': '단군왕검이 건국한 우리나라 최초의 국가로 홍익인간 이념과 8조법이 전해집니다.',
-      '광개토대왕': '고구려 19대 왕으로 영토를 크게 넓히고 연호 영락을 썼습니다.',
-      '장수왕': '고구려 20대 왕으로 평양 천도와 남진 정책을 추진했고 충주 고구려비를 남겼습니다.',
-      '무령왕': '백제 25대 왕으로 22담로를 두어 왕권을 강화했고 벽돌무덤이 유명합니다.',
-      '진흥왕': '신라 24대 왕으로 한강 유역을 차지하고 화랑도를 개편했으며 순수비를 세웠습니다.',
-      '근초고왕': '백제 13대 왕으로 마한을 통합하고 전성기를 이끌었으며 칠지도를 전했습니다.',
-      '발해': '대조영이 건국한 나라로 당나라에서 해동성국이라 불렸습니다.',
-      '고려': '왕건이 후삼국을 통일하며 세운 나라로 과거제, 고려청자, 팔만대장경, 금속활자 문화가 있습니다.',
-      '훈민정음': '1443년 세종대왕이 창제하고 1446년 반포한 우리 문자 체계입니다.',
-      '세종대왕': '조선 4대 왕으로 훈민정음 창제, 측우기·앙부일구 발전, 4군 6진 개척을 이끌었습니다.',
-      '이순신': '임진왜란 때 옥포·한산도·명량·노량 해전에서 승리한 조선 수군의 명장입니다.',
-      '거북선': '임진왜란 때 이순신 장군 등이 운용한 조선 수군의 돌격용 철갑선입니다.',
-      '임진왜란': '1592년 일본의 침략으로 시작된 7년 전쟁입니다.',
-      '정약용': '조선 후기 실학자로 목민심서, 경세유표 등을 저술하고 수원 화성 축조에 거중기를 썼습니다.',
-      '실학': '조선 후기 실생활과 나라 발전에 도움이 되는 실용적 학문을 추구한 사상입니다.',
-      '동학농민운동': '1894년 전봉준 등을 중심으로 반봉건·반외세를 내세우며 일어난 농민 항쟁입니다.',
-      '3·1운동': '1919년 3월 1일 일제의 무단 통치에 맞서 전 민족이 독립을 외친 운동입니다.'
+    /* =========================================================
+       2. 통합 사전 (국어·영어·한국사·과학·상식) + 위키백과 실시간 조회
+    ========================================================= */
+    const KNOWLEDGE_DICT = {
+      '사랑': { en: 'love', def: '어떤 사람이나 존재를 몹시 아끼고 귀중히 여기는 마음이나 감정입니다.' },
+      '행복': { en: 'happiness', def: '생활에서 충분한 만족과 기쁨을 느끼어 흐뭇한 상태입니다.' },
+      '우정': { en: 'friendship', def: '친구 사이의 정이나 깊은 신뢰 관계입니다.' },
+      '희망': { en: 'hope', def: '앞일에 대하여 어떤 기대를 가지고 바라는 마음입니다.' },
+      '용기': { en: 'courage / brave', def: '씩씩하고 겁이 없는 기운이나 옳은 일을 밀고 나가는 힘입니다.' },
+      '자유': { en: 'freedom', def: '남에게 구속받지 않고 자기 마음대로 행동하거나 선택할 수 있는 상태입니다.' },
+      '정의': { en: 'justice', def: '진리에 맞는 올바른 도리, 또는 사회를 구성하는 공정한 원칙입니다.' },
+      '평화': { en: 'peace', def: '전쟁이나 갈등 없이 평온하고 화목한 상태입니다.' },
+      '지식': { en: 'knowledge', def: '배움이나 실천을 통해 알게 된 명확한 인식이나 정보입니다.' },
+      '미래': { en: 'future', def: '앞으로 올 시간이나 장래입니다.' },
+      '꿈': { en: 'dream', def: '잠자는 동안 꾸는 환상, 또는 앞으로 실현하고 싶은 희망이나 이상입니다.' },
+      '시간': { en: 'time', def: '과거에서 현재를 거쳐 미래로 이어지는 흐름이나 시각의 간격입니다.' },
+      '고조선': { en: 'Gojoseon', def: '단군왕검이 건국한 우리나라 최초의 국가로 홍익인간 이념과 8조법이 전해집니다.' },
+      '광개토대왕': { en: 'King Gwanggaeto', def: '고구려 19대 왕으로 만주와 한반도 북부 일대로 영토를 크게 넓히고 연호 영락을 사용했습니다.' },
+      '훈민정음': { en: 'Hunminjeongeum', def: '1443년 세종대왕이 창제하고 1446년 반포한 백성을 가르치는 바른 소리 문자입니다.' },
+      '세종대왕': { en: 'King Sejong', def: '조선 4대 왕으로 훈민정음 창제, 측우기·앙부일구 발명, 4군 6진 개척을 이끌었습니다.' },
+      '이순신': { en: 'Admiral Yi Sun-sin', def: '임진왜란 때 옥포·한산도·명량·노량 해전에서 승리한 조선 수군의 명장입니다.' },
+      '거북선': { en: 'Turtle Ship', def: '임진왜란 때 이순신 장군 등이 운용한 조선 수군의 돌격용 철갑선입니다.' },
+      '임진왜란': { en: 'Imjin War', def: '1592년 일본의 침략으로 시작되어 1598년까지 이어진 7년 전쟁입니다.' },
+      '정약용': { en: 'Jeong Yak-yong', def: '조선 후기 실학자로 목민심서·경세유표를 저술하고 수원 화성 축조에 거중기를 설계했습니다.' },
+      '동학농민운동': { en: 'Donghak Peasant Revolution', def: '1894년 전봉준 등을 중심으로 반봉건·반외세를 내세우며 일어난 농민 항쟁입니다.' },
+      '3·1운동': { en: 'March 1st Movement', def: '1919년 3월 1일 일제의 식민 통치에 맞서 전 민족이 독립을 외친 만세 운동입니다.' },
+      '미분': { en: 'differentiation', def: '함수의 순간변화율(접선의 기울기)을 구하는 고등학교 수학의 핵심 연산입니다.' },
+      '적분': { en: 'integration', def: '미분의 역연산으로, 곡선 아래의 넓이나 누적량을 구하는 수학 연산입니다.' },
+      '광합성': { en: 'photosynthesis', def: '식물이 빛에너지를 이용해 이산화탄소와 물로 양분(포도당)과 산소를 만드는 과정입니다.' },
+      '중력': { en: 'gravity', def: '질량을 가진 물체가 서로 끌어당기는 힘입니다.' }
     };
 
-    const ENGLISH_DICT = {
+    const ENGLISH_TO_KO = {
+      'love': '사랑, 사랑하다',
       'brave': '용감한, 대담한',
       'curious': '호기심이 많은, 궁금해하는',
       'adventure': '모험',
@@ -882,86 +928,177 @@
       'strategy': '전략',
       'silent': '조용한, 침묵의',
       'energy': '에너지, 활력',
-      'hello': '안녕하세요',
-      'apple': '사과',
       'dream': '꿈, 꿈꾸다',
       'hope': '희망',
-      'strong': '강한, 튼튼한'
+      'freedom': '자유',
+      'peace': '평화',
+      'science': '과학',
+      'history': '역사',
+      'mathematics': '수학'
     };
 
-    function tryMathCalculation(text) {
-      const cleaned = text.replace(/얼마야\??|계산해\s*(줘|봐)?/g, '').replace(/x/gi, '*').replace(/÷/g, '/').trim();
-      if (/^[\d\s+\-*/().]+$/.test(cleaned) && /[+\-*/]/.test(cleaned)) {
+    async function fetchWikipediaSummary(topic) {
+      try {
+        const cleanTopic = topic.replace(/[?？!！]/g, '').trim();
+        if (!cleanTopic || cleanTopic.length > 30) return null;
+        const url = `https://ko.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTopic)}`;
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data.extract) {
+          const firstTwo = data.extract.split('. ').slice(0, 2).join('. ');
+          return firstTwo.endsWith('.') ? firstTwo : `${firstTwo}.`;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    /* =========================================================
+       3. 초등~고3 수학 연산 & 미분/적분/삼각함수/로그 해석기
+    ========================================================= */
+    function solveAdvancedMath(rawText) {
+      const text = rawText.trim();
+
+      // 1) 다항식 미분: "미분 x^3", "x^4 미분해줘", "3x^2 미분"
+      const diffMatch = text.match(/(?:미분\s*)?([+-]?\d*)\s*x\s*\^\s*(\d+)(?:\s*미분)?/i);
+      if (text.includes('미분') && diffMatch) {
+        const coeff = diffMatch[1] === '' || diffMatch[1] === '+' ? 1 : diffMatch[1] === '-' ? -1 : Number(diffMatch[1]);
+        const power = Number(diffMatch[2]);
+        const newCoeff = coeff * power;
+        const newPower = power - 1;
+        const ansStr = newPower === 0 ? `${newCoeff}` : newPower === 1 ? `${newCoeff}x` : `${newCoeff}x^${newPower}`;
+        return `${coeff === 1 ? '' : coeff}x^${power}를 미분하면 ${ansStr}입니다.`;
+      }
+
+      // 2) 다항식 부정적분: "적분 x^2", "3x^2 적분"
+      const intMatch = text.match(/(?:적분\s*)?([+-]?\d*)\s*x\s*\^\s*(\d+)(?:\s*적분)?/i);
+      if (text.includes('적분') && intMatch) {
+        const coeff = intMatch[1] === '' || intMatch[1] === '+' ? 1 : intMatch[1] === '-' ? -1 : Number(intMatch[1]);
+        const power = Number(intMatch[2]);
+        const newPower = power + 1;
+        const frac = coeff % newPower === 0 ? `${coeff / newPower}` : `(${coeff}/${newPower})`;
+        return `${coeff === 1 ? '' : coeff}x^${power}를 적분하면 ${frac}x^${newPower} + C입니다.`;
+      }
+
+      // 3) 고등학교 수학 함수 및 일반 수식 (sin, cos, tan, log, ln, sqrt, ^, pi, e)
+      let expr = text
+        .replace(/계산해\s*(줘|봐)?|얼마야\??|값은\??|풀어줘/g, '')
+        .replace(/×|x/gi, '*')
+        .replace(/÷/g, '/')
+        .replace(/루트\s*\(?(\d+(\.\d+)?)\)?/g, 'Math.sqrt($1)')
+        .replace(/sqrt\s*\(([^)]+)\)/gi, 'Math.sqrt($1)')
+        .replace(/sin\s*\(([^)]+)\)/gi, 'Math.sin(($1) * Math.PI / 180)')
+        .replace(/cos\s*\(([^)]+)\)/gi, 'Math.cos(($1) * Math.PI / 180)')
+        .replace(/tan\s*\(([^)]+)\)/gi, 'Math.tan(($1) * Math.PI / 180)')
+        .replace(/log\s*\(([^)]+)\)/gi, 'Math.log10($1)')
+        .replace(/ln\s*\(([^)]+)\)/gi, 'Math.log($1)')
+        .replace(/\^/g, '**')
+        .replace(/\bpi\b/gi, 'Math.PI')
+        .replace(/\be\b/g, 'Math.E')
+        .trim();
+
+      const hasMathToken = /[+\-*/^]|Math\./.test(expr);
+      const safePattern = /^[0-9+\-*/().\sMathsqrtincotalogPIE]+$/;
+      if (hasMathToken && safePattern.test(expr)) {
         try {
-          const result = Function(`"use strict"; return (${cleaned});`)();
-          if (typeof result === 'number' && Number.isFinite(result)) {
-            return `${result}입니다.`;
+          const val = Function(`"use strict"; return (${expr});`)();
+          if (typeof val === 'number' && Number.isFinite(val)) {
+            const rounded = Math.round(val * 1000000) / 1000000;
+            return `계산 결과는 ${rounded}입니다.`;
           }
         } catch (e) {}
       }
       return null;
     }
 
-    function crispInstantAI(rawText) {
+    /* =========================================================
+       4. 문맥 파악 & 전방위 지식 응답 엔진
+    ========================================================= */
+    function extractCoreTopic(rawText) {
+      // "사랑에 뜻이 뭐야?", "사랑의 뜻은?", "사랑이란 뭐야?", "사랑 찾아줘", "사랑 알려줘" 등에서 핵심 단어만 정밀 추출
+      return rawText
+        .replace(/[?？!！.]/g, '')
+        .replace(/(?:의|에|은|는|이|가)?\s*(?:뜻|의미|정의)\s*(?:이|가|은|는)?\s*(?:뭐야|뭔가요|무엇인가요|알려줘|찾아줘|설명해줘)?$/g, '')
+        .replace(/(?:이란|란|이\s*뭐야|가\s*뭐야|은\s*뭐야|는\s*뭐야|찾아줘|알려줘|설명해줘|검색해줘)$/g, '')
+        .trim();
+    }
+
+    async function smartContextualAI(rawText) {
       const text = rawText.trim();
       const lower = text.toLowerCase();
 
-      // 1) 계산
-      const mathAns = tryMathCalculation(text);
+      // 1) 초~고3 수학
+      const mathAns = solveAdvancedMath(text);
       if (mathAns) return mathAns;
 
-      // 2) 웃음 / 감탄사 즉각 자연 반응
+      // 2) 웃음 / 감탄사
       if (/^(히히|헤헤|하하|호호|ㅋ+|ㅎ+|와+|오+|우와|대박|헐|굿|좋아|응|네|예)+[!~?]*$/i.test(text)) {
-        if (/히히|헤헤|하하|호호|ㅋ+|ㅎ+/.test(text)) {
-          return `${text}! 기분 좋은 일 있으신가요?`;
-        }
+        if (/히히|헤헤|하하|호호|ㅋ+|ㅎ+/.test(text)) return `${text}! 기분 좋은 일 있으신가요?`;
         return `네, ${text}!`;
       }
 
-      // 3) "~~뜻" 패턴 -> "~~ 뜻은 ...입니다."
-      const meaningTargetMatch = lower.match(/^([a-z가-힣·\s]+?)\s*(?:의\s*)?뜻(?:\s*(?:이\s*)?(?:뭐야|뭔가요|알려줘|찾아줘))?$/);
-      if (meaningTargetMatch) {
-        const word = meaningTargetMatch[1].trim();
-        if (ENGLISH_DICT[word]) {
-          return `${word} 뜻은 ${ENGLISH_DICT[word]}입니다.`;
-        }
-        for (const [k, v] of Object.entries(KOREAN_HISTORY_DICT)) {
-          if (word.includes(k)) return `${k} 뜻은 ${v}입니다.`;
-        }
-        return `${word} 뜻은 사전에 아직 등록되지 않은 단어입니다.`;
+      // 3) 재미 기능 명령 (동전, 주사위, 운세, 아재개그)
+      if (text.includes('동전')) {
+        return `동전을 던졌습니다! 결과는 [${Math.random() < 0.5 ? '앞면' : '뒷면'}]입니다.`;
+      }
+      if (text.includes('주사위')) {
+        return `주사위를 굴렸습니다! 나온 숫자는 [${Math.floor(Math.random() * 6) + 1}]입니다.`;
+      }
+      if (text.includes('운세')) {
+        const fortunes = [
+          '오늘은 집중력이 최고조에 달하는 날입니다! 퀴즈나 공부 모두 술술 풀릴 거예요.',
+          '예상치 못한 기분 좋은 소식이 찾아오는 하루입니다.',
+          '차분하게 한 걸음씩 나아가면 큰 성취를 얻는 날입니다.'
+        ];
+        return `오늘의 운세: ${fortunes[new Date().getDate() % fortunes.length]}`;
+      }
+      if (text.includes('아재개그') || text.includes('개그') || text.includes('농담')) {
+        const jokes = [
+          '왕이 넘어지면 뭘까요? 정답은 킹콩입니다!',
+          '세상에서 가장 지루한 중학교는? 로딩중입니다!',
+          '바나나가 웃으면 뭘까요? 바나나킥입니다!'
+        ];
+        return jokes[Math.floor(Math.random() * jokes.length)];
       }
 
-      // 4) "~~찾아줘 / ~~뭐야 / ~~알려줘" 패턴 -> "이건 ~~에요 / ~~입니다"
-      const findMatch = lower.match(/^(.+?)\s*(?:찾아줘|뭐야|뭔가요|알려줘|설명해줘)$/);
-      const candidateSubject = findMatch ? findMatch[1].trim() : lower;
+      // 4) 핵심 주제어 추출 후 사전 및 백과사전 문맥 파악
+      const topic = extractCoreTopic(text);
+      const topicLower = topic.toLowerCase();
 
-      if (ENGLISH_DICT[candidateSubject]) {
-        return `이건 영어 단어로 ${ENGLISH_DICT[candidateSubject]}에요.`;
+      if (ENGLISH_TO_KO[topicLower]) {
+        return `${topicLower}는 영어로 "${ENGLISH_TO_KO[topicLower]}"이라는 뜻입니다.`;
       }
-      for (const [k, v] of Object.entries(KOREAN_HISTORY_DICT)) {
-        if (text.includes(k)) {
-          return `이건 ${k}에 대한 내용으로, ${v}에요.`;
+
+      if (KNOWLEDGE_DICT[topic]) {
+        const entry = KNOWLEDGE_DICT[topic];
+        return `${topic}은(는) 영어로 ${entry.en}이며, ${entry.def}`;
+      }
+
+      // 문장 안에 사전 키워드가 포함된 경우
+      for (const [k, entry] of Object.entries(KNOWLEDGE_DICT)) {
+        if (topic === k || text.startsWith(`${k} `) || text.startsWith(`${k}에`) || text.startsWith(`${k}의`) || text.startsWith(`${k}이`) || text.startsWith(`${k}은`) || text.startsWith(`${k}는`)) {
+          return `${k}은(는) 영어로 ${entry.en}이며, ${entry.def}`;
         }
       }
 
-      // 5) 일상 말투 즉답
-      if (text.includes('사랑해') || text.includes('좋아해')) {
-        return `저도 ${db.userName} 님을 좋아해요!`;
+      // 5) 일상 대화
+      if (text === '사랑해' || text.includes('사랑해') || text.includes('좋아해')) {
+        return `저도 ${db.userName} 님을 진심으로 좋아해요!`;
       }
       if (text.includes('심심') || text.includes('놀아')) {
-        return `퀴즈나 스무고개 한 판 하실까요?`;
+        return `게임 UI에서 반응속도 테스트나 105문제 퀴즈, 동전 던지기 한 판 하실까요?`;
       }
       if (text.includes('배고파')) {
-        return `맛있는 치즈불닭이나 떡볶이 어떠신가요?`;
+        return `맛있는 치즈불닭이나 떡볶이 어떠신가요? 오늘 급식도 바로 확인해 드릴 수 있어요.`;
       }
       if (text.includes('힘들') || text.includes('피곤') || text.includes('졸려')) {
-        return `잠시 쉬어가세요, ${db.userName} 님.`;
+        return `오늘도 수고 많으셨어요, ${db.userName} 님. 잠시 쉬어가세요.`;
       }
       if (text.includes('안녕') || text.includes('하이') || text.includes('반가워')) {
         return `안녕하세요, ${db.userName} 님!`;
       }
       if (text.includes('누구')) {
-        return `저는 ${db.userName} 님의 AI 비서 자비스입니다.`;
+        return `저는 ${db.userName} 님의 지능형 AI 비서 자비스입니다.`;
       }
       if (text.includes('몇 시') || text.includes('시간')) {
         const now = new Date();
@@ -976,29 +1113,99 @@
         return `언제든 말씀하세요!`;
       }
 
-      if (findMatch) {
-        return `이건 "${candidateSubject}"에 대한 요청으로, 핵심 키워드를 입력하시면 바로 찾아드릴게요.`;
+      // 6) 사전에 없는 모든 개념/단어 -> 위키백과 한국어 요약 API 실시간 조회
+      if (topic.length >= 1) {
+        const wikiSummary = await fetchWikipediaSummary(topic);
+        if (wikiSummary) {
+          return `${topic}: ${wikiSummary}`;
+        }
       }
 
-      return `"${text}" 말씀 잘 들었어요!`;
+      return `"${text}"에 대해 이해했습니다, ${db.userName} 님. 더 구체적인 질문이나 단어를 말씀해 주시면 바로 설명해 드릴게요.`;
     }
 
+    /* =========================================================
+       5. 신문 UI (대한민국 실시간 뉴스 + 급식 + 시간표 + 메모)
+    ========================================================= */
+    async function fetchKoreaLiveNews() {
+      try {
+        const rssUrl = 'https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko';
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+          return data.items.slice(0, 6);
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function openNewspaperUI() {
+      const now = new Date();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const meal = ONBIT_MEAL_DB[`${mm}-${dd}`];
+      const mealHtml = meal ? `<strong>[${meal.kcal}]</strong><br>${meal.menu.join(', ')}` : '등록된 급식 정보 없음';
+      const ttHtml = db.timetable[now.getDay()] || '주말 휴식일';
+      const memHtml = db.memories.length > 0 ? db.memories.map(m => `• ${m.text}`).join('<br>') : '저장된 메모 없음';
+
+      document.getElementById('newspaper-content').innerHTML = `
+        <div class="paper-masthead">
+          <div class="paper-title">THE J.A.R.V.I.S. DAILY</div>
+          <div class="paper-meta"><span>대한민국 실시간 뉴스 · 온빛초 특보</span><span>${dateStr}</span><span>${db.userName || '주인'} 님</span></div>
+        </div>
+        <div class="paper-headline">대한민국 실시간 주요 뉴스 & 데일리 브리핑</div>
+        <div class="paper-grid">
+          <div class="paper-box" style="grid-column: span 2;">
+            <h4>📰 대한민국 실시간 뉴스 헤드라인</h4>
+            <div id="live-news-box">실시간 뉴스를 불러오는 중입니다...</div>
+          </div>
+          <div class="paper-box"><h4>🍽 오늘의 급식</h4><div>${mealHtml}</div></div>
+          <div class="paper-box"><h4>📚 오늘의 시간표</h4><div>${ttHtml}</div></div>
+          <div class="paper-box"><h4>🧠 장기 기억 메모</h4><div>${memHtml}</div></div>
+          <div class="paper-box"><h4>🏆 게임 누적 점수</h4><div>${db.gameScore} PTS</div></div>
+        </div>
+        <div class="modal-actions"><button class="hud-btn" type="button" onclick="closeNewspaperUI()">닫기</button></div>
+      `;
+      document.getElementById('newspaper-modal').classList.remove('hidden');
+      addLog('신문 UI 열람', 'info');
+
+      const newsItems = await fetchKoreaLiveNews();
+      const newsBox = document.getElementById('live-news-box');
+      if (!newsBox) return;
+      if (newsItems) {
+        newsBox.innerHTML = `<ul class="news-list">${newsItems.map(item =>
+          `<li>• <a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a></li>`
+        ).join('')}</ul>`;
+      } else {
+        newsBox.textContent = '네트워크 상태에 따라 실시간 헤드라인을 불러오지 못했습니다. 잠시 후 다시 열어주세요.';
+      }
+    }
+
+    function closeNewspaperUI() { document.getElementById('newspaper-modal').classList.add('hidden'); }
+
+    /* =========================================================
+       6. 게임 UI (105문항 퀴즈 + 내 정답 스무고개 + 숫자 맞추기 + 반응속도)
+    ========================================================= */
     const BASE_QUIZ_BANK = [
       { q: "한국사: 고조선을 건국한 인물은 누구일까요?", opts: ['단군왕검', '주몽', '박혁거세'], ans: 0 },
       { q: "한국사: 훈민정음을 창제한 조선의 왕은?", opts: ['태조', '세종대왕', '정조'], ans: 1 },
       { q: "한국사: 거북선을 운용하며 임진왜란 해전을 이끈 장군은?", opts: ['강감찬', '이순신', '김유신'], ans: 1 },
       { q: "한국사: 발해를 건국한 장군은 누구일까요?", opts: ['대조영', '궁예', '견훤'], ans: 0 },
       { q: "한국사: 수원 화성 축조에 거중기를 활용한 실학자는?", opts: ['정약용', '김정희', '박지원'], ans: 0 },
+      { q: "고3 수학: f(x) = x³ 을 미분한 도함수 f'(x)는?", opts: ['3x²', 'x²', '3x'], ans: 0 },
+      { q: "고3 수학: sin(30°)의 값은 무엇일까요?", opts: ['1/2', '√3/2', '1'], ans: 0 },
+      { q: "고3 수학: log₁₀(1000)의 값은 무엇일까요?", opts: ['2', '3', '10'], ans: 1 },
+      { q: "영어: 'Love'의 명사 뜻은 무엇일까요?", opts: ['사랑', '슬픔', '분노'], ans: 0 },
       { q: "영어: 'Brave'의 뜻은 무엇일까요?", opts: ['용감한', '조용한', '느린'], ans: 0 },
       { q: "영어: 'Curious'의 뜻은 무엇일까요?", opts: ['화가 난', '궁금해하는', '배고픈'], ans: 1 },
       { q: "영어: 'Victory'의 뜻은 무엇일까요?", opts: ['실패', '승리', '여행'], ans: 1 },
-      { q: "영어: 'Knowledge'의 뜻은 무엇일까요?", opts: ['지식', '날씨', '음식'], ans: 0 },
-      { q: "영어: 'Future'의 뜻은 무엇일까요?", opts: ['과거', '미래', '계절'], ans: 1 },
       { q: "과학: 물이 끓는 표준 기압에서의 온도는?", opts: ['100°C', '80°C', '120°C'], ans: 0 },
       { q: "과학: 지구에서 가장 큰 행성은 무엇일까요?", opts: ['화성', '목성', '금성'], ans: 1 },
-      { q: "상식: 대한민국의 국화는 무엇일까요?", opts: ['장미', '무궁화', '개나리'], ans: 1 },
-      { q: "상식: 1년은 몇 개월일까요?", opts: ['10개월', '12개월', '24개월'], ans: 1 },
-      { q: "수학: 25 × 4의 값은 얼마일까요?", opts: ['80', '100', '120'], ans: 1 }
+      { q: "상식: 대한민국의 국화는 무엇일까요?", opts: ['장미', '무궁화', '개나리'], ans: 1 }
     ];
 
     const FULL_QUIZ_BANK = (() => {
@@ -1009,7 +1216,7 @@
         const b = (idx % 9) + 2;
         const ansVal = a * b;
         list.push({
-          q: `수학/암산 #${list.length + 1}: ${a} × ${b}는 얼마일까요?`,
+          q: `수학 #${list.length + 1}: ${a} × ${b}의 값은?`,
           opts: [String(ansVal), String(ansVal + b), String(Math.max(1, ansVal - 2))],
           ans: 0
         });
@@ -1024,16 +1231,25 @@
       secretWord: '',
       twentyRound: 1,
       targetNum: Math.floor(Math.random() * 50) + 1,
-      tries: 0
+      tries: 0,
+      reactionReady: false,
+      reactionStart: 0,
+      reactionTimeout: null
     };
 
     function openGameUI() {
       document.getElementById('game-modal').classList.remove('hidden');
       renderGameBoard();
-      addLog('게임 UI 실행 (105문항+)', 'ok');
+      addLog('게임 UI 실행', 'ok');
     }
-    function closeGameUI() { document.getElementById('game-modal').classList.add('hidden'); }
+
+    function closeGameUI() {
+      if (gameState.reactionTimeout) clearTimeout(gameState.reactionTimeout);
+      document.getElementById('game-modal').classList.add('hidden');
+    }
+
     function switchGameTab(tabName) {
+      if (gameState.reactionTimeout) clearTimeout(gameState.reactionTimeout);
       gameState.tab = tabName;
       if (tabName === 'number') { gameState.targetNum = Math.floor(Math.random() * 50) + 1; gameState.tries = 0; }
       renderGameBoard();
@@ -1059,7 +1275,7 @@
             ${scoreBar}
             <div class="game-prompt"><strong>스무고개 (입력 단어가 정답)</strong><br>정답 단어를 입력하세요!</div>
             <div style="display:flex; gap:6px;">
-              <input type="text" id="secret-word-input" placeholder="예: 거북선, 우주, 사과" style="flex:1; background:#030a12; border:1px solid var(--primary-dim); color:#fff; padding:7px 10px; border-radius:4px;" />
+              <input type="text" id="secret-word-input" placeholder="예: 거북선, 우주, 사랑" style="flex:1; background:#030a12; border:1px solid var(--primary-dim); color:#fff; padding:7px 10px; border-radius:4px;" />
               <button class="hud-btn active" type="button" onclick="setSecretWord()">정답 확정</button>
             </div>
             <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
@@ -1080,7 +1296,7 @@
             <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
           `;
         }
-      } else {
+      } else if (gameState.tab === 'number') {
         board.innerHTML = `
           ${scoreBar}
           <div class="game-prompt"><strong>1~50 숫자 맞추기</strong> (시도: ${gameState.tries}회)</div>
@@ -1090,7 +1306,42 @@
           </div>
           <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
         `;
+      } else {
+        gameState.reactionReady = false;
+        board.innerHTML = `
+          ${scoreBar}
+          <div class="game-prompt"><strong>순발력 반응속도 테스트</strong><br>아래 박스가 초록색으로 바뀌는 순간 클릭하세요!</div>
+          <div class="reaction-pad" id="reaction-pad" onclick="handleReactionClick()">초록색이 될 때까지 대기...</div>
+          <div id="game-feedback" style="margin-top:8px; font-size:0.82rem; color:var(--accent);"></div>
+        `;
+        const delay = Math.floor(Math.random() * 2200) + 1200;
+        gameState.reactionTimeout = setTimeout(() => {
+          const pad = document.getElementById('reaction-pad');
+          if (!pad) return;
+          pad.classList.add('go');
+          pad.textContent = '지금 클릭!';
+          gameState.reactionReady = true;
+          gameState.reactionStart = performance.now();
+        }, delay);
       }
+    }
+
+    function handleReactionClick() {
+      const fb = document.getElementById('game-feedback');
+      if (!gameState.reactionReady) {
+        if (gameState.reactionTimeout) clearTimeout(gameState.reactionTimeout);
+        fb.style.color = 'var(--warn)';
+        fb.textContent = '너무 빨리 눌렀습니다! 다시 시작합니다.';
+        setTimeout(() => renderGameBoard(), 900);
+        return;
+      }
+      const ms = Math.round(performance.now() - gameState.reactionStart);
+      gameState.reactionReady = false;
+      db.gameScore += 10;
+      savePersistentDB(db);
+      fb.style.color = 'var(--accent)';
+      fb.textContent = `반응속도 ${ms}ms! (+10점) 다시 하려면 1.5초 후 자동 초기화됩니다.`;
+      setTimeout(() => renderGameBoard(), 1500);
     }
 
     function setSecretWord() {
@@ -1131,6 +1382,9 @@
       }
     }
 
+    /* =========================================================
+       7. 모드 동기화, 파형, 시계, 로그, 기억 메모
+    ========================================================= */
     function syncModeUI() {
       document.body.classList.remove('theme-combat', 'theme-stealth', 'mode-meal', 'mode-sleep');
       if (db.theme === 'combat') document.body.classList.add('theme-combat');
@@ -1149,13 +1403,13 @@
       else { activePill.textContent = 'MODE: ACTIVE'; activePill.className = 'mode-pill active'; }
 
       protoPill.textContent = `PROTO: ${db.theme === 'combat' ? 'COMBAT' : db.theme === 'stealth' ? 'STEALTH' : 'STANDARD'}`;
-      enginePill.textContent = 'AI: v5.1 CRISP';
+      enginePill.textContent = 'AI: v6.0 CONTEXT';
       mealBtn.classList.toggle('mode-active', !!db.mealMode);
       document.getElementById('tag-meal-mode').textContent = db.mealMode ? 'ON' : 'OFF';
       sleepBtn.classList.toggle('mode-active', !!db.sleepMode);
       document.getElementById('tag-sleep-mode').textContent = db.sleepMode ? 'ON' : 'OFF';
       document.getElementById('footer-left').innerHTML =
-        `LINK: <span class="status-online">INSTANT v5.1</span> | MODE: ${db.sleepMode ? 'SLEEP' : db.mealMode ? 'MEAL' : 'ACTIVE'}`;
+        `LINK: <span class="status-online">CONTEXT v6.0</span> | MODE: ${db.sleepMode ? 'SLEEP' : db.mealMode ? 'MEAL' : 'ACTIVE'}`;
     }
 
     async function toggleMealMode(forceState = null) {
@@ -1190,41 +1444,13 @@
       updateFooterStatus();
     }
 
-    function openNewspaperUI() {
-      const now = new Date();
-      const days = ['일', '월', '화', '수', '목', '금', '토'];
-      const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const meal = ONBIT_MEAL_DB[`${mm}-${dd}`];
-      const mealHtml = meal ? `<strong>[${meal.kcal}]</strong><br>${meal.menu.join(', ')}` : '급식 정보 없음';
-      const ttHtml = db.timetable[now.getDay()] || '주말 휴식일';
-      const memHtml = db.memories.length > 0 ? db.memories.map(m => `• ${m.text}`).join('<br>') : '메모 없음';
-      document.getElementById('newspaper-content').innerHTML = `
-        <div class="paper-masthead">
-          <div class="paper-title">THE J.A.R.V.I.S. DAILY</div>
-          <div class="paper-meta"><span>온빛초 특보</span><span>${dateStr}</span><span>${db.userName || '주인'} 님</span></div>
-        </div>
-        <div class="paper-headline">오늘의 급식·시간표·메모 신문</div>
-        <div class="paper-grid">
-          <div class="paper-box"><h4>🍽 급식</h4><div>${mealHtml}</div></div>
-          <div class="paper-box"><h4>📚 시간표</h4><div>${ttHtml}</div></div>
-          <div class="paper-box"><h4>🧠 기억 메모</h4><div>${memHtml}</div></div>
-          <div class="paper-box"><h4>🏆 게임 점수</h4><div>${db.gameScore} PTS</div></div>
-        </div>
-        <div class="modal-actions"><button class="hud-btn" type="button" onclick="closeNewspaperUI()">닫기</button></div>
-      `;
-      document.getElementById('newspaper-modal').classList.remove('hidden');
-    }
-    function closeNewspaperUI() { document.getElementById('newspaper-modal').classList.add('hidden'); }
-
     const canvas = document.getElementById('visualizer-canvas');
     const ctx = canvas.getContext('2d');
     let phase = 0;
     function renderVisualizer() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (db.sleepMode) { requestAnimationFrame(renderVisualizer); return; }
-      const cx = canvas.width / 2, cy = canvas.height / 2, baseRadius = 82, bars = 52;
+      const cx = canvas.width / 2, cy = canvas.height / 2, baseRadius = 80, bars = 52;
       const primaryColor = getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#00f0ff';
       const accentColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#52ffa8';
       phase += 0.08;
@@ -1290,6 +1516,9 @@
       document.getElementById('status-label').textContent = labelText || 'READY';
     }
 
+    /* =========================================================
+       8. 사람처럼 자연스러운 음성 합성 (호흡·억양 완급 적용)
+    ========================================================= */
     let cachedVoices = [];
     function loadVoices() { if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices(); }
     if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
@@ -1317,7 +1546,7 @@
           const res = await fetch('https://api.openai.com/v1/audio/speech', {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${db.openaiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model: 'tts-1', voice: db.voiceType || 'onyx', input: cleanText.slice(0, 500), speed: 1.15 })
+            body: JSON.stringify({ model: 'tts-1', voice: db.voiceType || 'onyx', input: cleanText.slice(0, 500), speed: 1.06 })
           });
           if (res.ok) {
             const blob = await res.blob();
@@ -1338,23 +1567,38 @@
       if (cachedVoices.length === 0) loadVoices();
       const preferMale = (db.voiceType === 'onyx' || db.voiceType === 'echo');
       const bestVoice = pickBestKoreanVoice(preferMale);
-      const sentences = cleanText.match(/[^.!?]+[.!?]?/g) || [cleanText];
+
+      // 쉼표와 문장 부호 단위로 자연스러운 호흡 분할
+      const phrases = cleanText.split(/(?<=[,.!?])\s+/).filter(Boolean);
       let idx = 0;
 
       function playNext() {
-        if (!runtime.isSpeaking || db.sleepMode || idx >= sentences.length) {
+        if (!runtime.isSpeaking || db.sleepMode || idx >= phrases.length) {
           runtime.isSpeaking = false;
           setCoreState(runtime.isListening ? 'listening' : '', runtime.isListening ? 'LISTENING' : 'READY');
           if (onFinishedCallback) onFinishedCallback(); return;
         }
-        const chunk = sentences[idx++].trim();
+        const chunk = phrases[idx++].trim();
         if (!chunk) { playNext(); return; }
+
         const utt = new SpeechSynthesisUtterance(chunk);
         utt.lang = 'ko-KR';
         if (bestVoice) utt.voice = bestVoice;
-        utt.rate = 1.15; utt.pitch = preferMale ? 0.96 : 1.03;
+
+        // 질문·감탄·평서문에 따른 사람 같은 억양과 속도 변화
+        const isQuestion = chunk.endsWith('?');
+        const isExclaim = chunk.endsWith('!');
+        utt.rate = isExclaim ? 1.07 : 1.03;
+        utt.pitch = preferMale
+          ? (isQuestion ? 1.01 : isExclaim ? 0.99 : 0.95)
+          : (isQuestion ? 1.09 : isExclaim ? 1.07 : 1.02);
+
         utt.onstart = () => setCoreState('speaking', 'SPEAKING');
-        utt.onend = playNext; utt.onerror = playNext;
+        utt.onend = () => {
+          const pauseMs = chunk.endsWith(',') ? 120 : 210;
+          setTimeout(playNext, pauseMs);
+        };
+        utt.onerror = playNext;
         window.speechSynthesis.speak(utt);
       }
       playNext();
@@ -1371,9 +1615,12 @@
       const wasSleep = db.sleepMode; db.sleepMode = false;
       const tempName = document.getElementById('setting-username').value.trim() || db.userName || '주인';
       db.voiceType = document.getElementById('setting-voice-type').value;
-      speak(`어서 오세요, ${tempName} 님.`, () => { db.sleepMode = wasSleep; });
+      speak(`안녕하세요, ${tempName} 님. 호흡과 억양을 다듬은 자연스러운 목소리 테스트입니다!`, () => { db.sleepMode = wasSleep; });
     }
 
+    /* =========================================================
+       9. 음성 인식, 타이머, 급식, 날씨, 시간표, 명령 라우터
+    ========================================================= */
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     if (SpeechRecognition) {
@@ -1493,12 +1740,18 @@
     }
 
     function getTimetableReport(queryText = '') {
+      const dayMap = { '월요일': 1, '화요일': 2, '수요일': 3, '목요일': 4, '금요일': 5 };
+      for (const [label, idx] of Object.entries(dayMap)) {
+        if (queryText.includes(label)) {
+          return `${label} 시간표는 ${db.timetable[idx]}입니다.`;
+        }
+      }
       const target = resolveTargetDate(queryText);
       const dayIdx = target.getDay();
       const days = ['일', '월', '화', '수', '목', '금', '토'];
       const label = queryText.includes('내일') ? '내일' : '오늘';
       if (dayIdx === 0 || dayIdx === 6) return `${label}(${days[dayIdx]}요일)은 주말입니다.`;
-      return `${label}(${days[dayIdx]}요일) 시간표는 ${db.timetable[dayIdx] || '미등록'}입니다.`;
+      return `${label}(${days[dayIdx]}요일) 시간표는 ${db.timetable[dayIdx]}입니다.`;
     }
 
     async function processCommand(rawText) {
@@ -1511,8 +1764,8 @@
         return;
       }
 
-      if (text.includes('신문')) { openNewspaperUI(); speak('신문 지면을 열었습니다.'); return; }
-      if (text.includes('게임') || text.includes('퀴즈') || text.includes('스무고개')) { openGameUI(); speak('게임 화면을 열었습니다.'); return; }
+      if (text.includes('신문') || text.includes('뉴스')) { openNewspaperUI(); speak('실시간 뉴스 신문을 열었습니다.'); return; }
+      if (text.includes('게임') || text.includes('퀴즈') || text.includes('스무고개') || text.includes('반응속도')) { openGameUI(); speak('게임 화면을 열었습니다.'); return; }
       if (text.includes('수면모드') || text.includes('수면 모드')) { toggleSleepMode(true); return; }
       if (text.includes('급식모드') || text.includes('급식 모드')) { await toggleMealMode(!text.includes('끄') && !text.includes('해제')); return; }
       if (text.includes('기억해')) {
@@ -1537,12 +1790,12 @@
         const weatherMsg = await fetchKmaWeather();
         document.getElementById('ai-response').innerText = weatherMsg; speak(weatherMsg); return;
       }
-      if (text.includes('시간표') || text.includes('준비물')) {
+      if (text.includes('시간표') || text.includes('준비물') || /월요일|화요일|수요일|목요일|금요일/.test(text)) {
         const ttMsg = getTimetableReport(text);
         document.getElementById('ai-response').innerText = ttMsg; speak(ttMsg); return;
       }
 
-      const reply = crispInstantAI(text);
+      const reply = await smartContextualAI(text);
       document.getElementById('ai-response').innerText = reply;
       speak(reply);
     }
@@ -1553,7 +1806,7 @@
       switch (num) {
         case 1: document.getElementById('cmd-input').focus(); break;
         case 2: processCommand('오늘 급식 알려줘'); break;
-        case 3: processCommand('오늘 날씨 어때'); break;
+        case 3: processCommand('오늘 시간표 알려줘'); break;
         case 4: processCommand('지금 듣기 좋은 노래 추천해줘'); break;
       }
     }
@@ -1631,7 +1884,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      addLog('자비스 v5.1 준비 완료', 'ok'); syncModeUI();
+      addLog('자비스 v6.0 가동 완료', 'ok'); syncModeUI();
       if (!db.userName) {
         const welcomePrompt = '어서 오세요, 주인님. 성함을 알려주세요.';
         document.getElementById('ai-response').innerText = welcomePrompt;
